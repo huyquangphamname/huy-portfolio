@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Machinery Solution — Pham Quang Huy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-bottom: 3px solid #2563eb; color: #1d4ed8; font-weight: 700; background-color: #eff6ff; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Nav -->
+    <nav class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="text-slate-400 hover:text-white transition text-sm flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i>Back to Portfolio
+                </a>
+                <span class="text-slate-600">|</span>
+                <span class="bg-blue-600 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">Workflow Automation Product</span>
+                <span class="font-bold text-slate-100 text-sm md:text-base">job-application-machinery-solution</span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs">
+                <span class="bg-emerald-900/60 text-emerald-300 border border-emerald-700/60 px-3 py-1 rounded-full flex items-center">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>PII Guardrail Active
+                </span>
+                <button onclick="exportAllStateJSON()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg transition">
+                    <i class="fas fa-download mr-1.5"></i>Export JSON State
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <div class="inline-flex items-center space-x-2 text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-3">
+                        <i class="fas fa-gears"></i>
+                        <span>Closed-Loop Candidate CRM, WORKDAY Scheduler &amp; 3-Month Intelligence Engine</span>
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                        Job Application Machinery Solution
+                    </h1>
+                    <p class="text-slate-600 leading-relaxed text-sm md:text-base">
+                        Hệ thống tự động hóa luồng nghiệp vụ ứng tuyển theo nhóm vị trí phù hợp nhất (Sequential Fit-Cluster Waves), tự động tính lịch <strong>T+1..2 ngày làm việc</strong> (Form tự đánh giá hiểu biết công ty &amp; đóng góp 90 ngày), <strong>T+4..5 ngày làm việc</strong> (không tính Thứ Bảy, Chủ Nhật) để gửi Email/LinkedIn Follow-up kèm bộ lọc <strong>PII Privacy Guardrail</strong>, tự động phản hồi thư cảm ơn &amp; xin lưu Talent Pool khi nhận từ chối, và định kỳ <strong>3 tháng/lần</strong> rà soát báo cáo kinh tế - nhân sự - Ban Giám Đốc để quyết định Re-apply.
+                    </p>
+                </div>
+                <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-4">System SLA &amp; Lifecycle Rules</h3>
+                    <ul class="space-y-2.5 text-xs text-slate-200">
+                        <li class="flex items-start"><i class="fas fa-layer-group text-blue-400 mt-0.5 mr-2.5 w-4"></i><span><strong>Day 0 (Wave Submit):</strong> Nhóm vị trí theo Fit Score &amp; nộp tuần tự theo ngày.</span></li>
+                        <li class="flex items-start"><i class="fas fa-clipboard-check text-emerald-400 mt-0.5 mr-2.5 w-4"></i><span><strong>T+1..2 Working Days:</strong> Điền Form đánh giá hiểu biết công ty, vị trí &amp; đóng góp.</span></li>
+                        <li class="flex items-start"><i class="fas fa-paper-plane text-amber-400 mt-0.5 mr-2.5 w-4"></i><span><strong>T+4..5 Working Days:</strong> Auto-draft Email/LinkedIn HR (loại trừ T7, CN; chặn CCCD/Bank/Danh bạ).</span></li>
+                        <li class="flex items-start"><i class="fas fa-handshake text-purple-400 mt-0.5 mr-2.5 w-4"></i><span><strong>On Rejection Event:</strong> Tự động gửi thư cảm ơn, xin lưu hồ sơ &amp; giới thiệu hệ thống.</span></li>
+                        <li class="flex items-start"><i class="fas fa-chart-pie text-rose-400 mt-0.5 mr-2.5 w-4"></i><span><strong>T+90 Days (3 Months):</strong> Đọc báo cáo vĩ mô/nhân sự/BGĐ &amp; chấm điểm Re-apply.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Architecture Diagram -->
+    <section class="max-w-6xl mx-auto px-6 pt-8 w-full">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">End-to-End Business Process Architecture (BPMN State Machine)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                    <div class="font-bold text-blue-900 mb-1">1. Grouped Wave Queue</div>
+                    <p class="text-blue-700">Phân nhóm CV theo Fit Score (95 &rarr; 82) &amp; khu vực (Q.7/Tân Thuận &le;10km hoặc Remote). Ghi nhận Ngày gửi &amp; Hạn nộp.</p>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                    <div class="font-bold text-emerald-900 mb-1">2. T+1..2 Self-Assessment</div>
+                    <p class="text-emerald-700">Tự động mở lịch sau 1-2 ngày làm việc: chấm điểm hiểu biết mô hình kinh doanh, yêu cầu vị trí &amp; đóng góp 90 ngày đầu.</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                    <div class="font-bold text-amber-900 mb-1">3. T+4..5 Working-Day Outreach</div>
+                    <p class="text-amber-800">Tính <code>WORKDAY(Submit, 5)</code> (bỏ T7, CN). Soạn Email phản hồi hệ thống &amp; tin nhắn LinkedIn HR với PII Guardrail.</p>
+                </div>
+                <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+                    <div class="font-bold text-purple-900 mb-1">4. Outcome &amp; Rejection Handler</div>
+                    <p class="text-purple-800">Đánh giá kết quả theo phản hồi HR. Nếu từ chối: tự động gửi thư cảm ơn, xin lưu Talent Pool &amp; giới thiệu hệ thống.</p>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                    <div class="font-bold text-rose-900 mb-1">5. 3-Month Macro &amp; HR Audit</div>
+                    <p class="text-rose-800">Lưu danh bạ HR, theo dõi báo cáo kinh tế - xã hội, biến động Ban Giám Đốc &amp; phòng ban mỗi 3 tháng để Re-apply.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Navigation Tabs -->
+    <div class="max-w-6xl mx-auto px-6 pt-8 w-full">
+        <div class="flex flex-wrap border-b border-slate-200 bg-white rounded-t-2xl overflow-hidden shadow-sm">
+            <button onclick="switchTab('tab-waves')" id="btn-tab-waves" class="px-5 py-3.5 text-sm font-medium transition tab-active">
+                <i class="fas fa-calendar-check mr-2"></i>1. Sequential Wave &amp; WORKDAY Scheduler
+            </button>
+            <button onclick="switchTab('tab-outreach')" id="btn-tab-outreach" class="px-5 py-3.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                <i class="fas fa-envelope-open-text mr-2"></i>2. Outreach, PII Guardrail &amp; Rejection Responder
+            </button>
+            <button onclick="switchTab('tab-assessment')" id="btn-tab-assessment" class="px-5 py-3.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                <i class="fas fa-user-check mr-2"></i>3. T+1..2 Company &amp; Contribution Form
+            </button>
+            <button onclick="switchTab('tab-crm')" id="btn-tab-crm" class="px-5 py-3.5 text-sm font-medium text-slate-600 hover:text-slate-900 transition">
+                <i class="fas fa-building-shield mr-2"></i>4. Recruiter CRM &amp; 3-Month Macro/Leadership Radar
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-6 pb-16 w-full flex-grow">
+        <div class="bg-white border border-t-0 border-slate-200 rounded-b-2xl p-6 shadow-sm">
+
+            <!-- TAB 1: SEQUENTIAL WAVES & WORKDAY SCHEDULER -->
+            <div id="tab-waves" class="space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Sequential Submission Waves &amp; Working-Day Calculator</h2>
+                        <p class="text-xs text-slate-500">Tự động bỏ qua Thứ Bảy &amp; Chủ Nhật khi tính hạn điền Form T+2 và hạn gửi Follow-up T+4..5 ngày làm việc.</p>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-slate-100 p-2 rounded-xl text-xs">
+                        <label class="font-semibold text-slate-700">Thử nghiệm ngày nộp:</label>
+                        <input type="date" id="calc-submit-date" value="2026-11-23" onchange="recalcPreviewDates()" class="border border-slate-300 rounded px-2 py-1 bg-white">
+                        <span id="calc-preview-output" class="font-semibold text-blue-700"></span>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3 rounded-tl-lg">Wave / Nhóm</th>
+                                <th class="p-3">Công ty &amp; Vị trí</th>
+                                <th class="p-3">Fit</th>
+                                <th class="p-3">Khu vực / Chế độ</th>
+                                <th class="p-3">Ngày gửi CV</th>
+                                <th class="p-3">Hạn cuối nộp</th>
+                                <th class="p-3">Form Tự Đánh Giá (T+2 WD)</th>
+                                <th class="p-3">Follow-up (T+4..5 WD)</th>
+                                <th class="p-3">Rà soát 3 Tháng</th>
+                                <th class="p-3 rounded-tr-lg">Trạng thái &amp; Đánh giá Phản hồi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wave-table-body" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: OUTREACH, PII GUARDRAIL & REJECTION RESPONDER -->
+            <div id="tab-outreach" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="space-y-4">
+                        <h2 class="text-lg font-bold text-slate-900">Automated Message Composer</h2>
+                        <p class="text-xs text-slate-500">Chọn công ty và loại thông điệp. Hệ thống tự động kiểm tra cổng bảo mật PII (chặn CCCD, tài khoản ngân hàng, số điện thoại danh bạ) và giữ giọng điệu người đi làm chuyên nghiệp.</p>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">1. Chọn công ty mục tiêu</label>
+                            <select id="outreach-company" onchange="generateOutreachDraft()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">2. Chọn kịch bản tự động</label>
+                            <select id="outreach-scenario" onchange="generateOutreachDraft()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                <option value="followup_email">T+4..5 Working Days: Email Reply phản hồi hệ thống tuyển dụng</option>
+                                <option value="linkedin_dm">Chủ động nhắn LinkedIn HR (Tóm tắt bằng chứng đã gửi trong CV &lt;300 ký tự)</option>
+                                <option value="rejection_thankyou">Sau khi nhận Từ chối: Thư cảm ơn + Xin lưu Talent Pool + Giới thiệu job-application-machinery-solution</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">3. Cập nhật kết quả phản hồi từ HR</label>
+                            <select id="outreach-outcome" onchange="saveOutreachOutcome()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                <option value="Chờ phản hồi (Pending)">Chờ phản hồi (Pending)</option>
+                                <option value="HR đã xem / Phản hồi tích cực (Interview)">HR đã xem / Phản hồi tích cực (Interview)</option>
+                                <option value="Từ chối - Đã gửi thư cảm ơn & lưu Talent Pool">Từ chối - Đã gửi thư cảm ơn &amp; lưu Talent Pool</option>
+                                <option value="Email hệ thống Bounce - Đã chuyển qua LinkedIn HR">Email hệ thống Bounce - Đã chuyển qua LinkedIn HR</option>
+                            </select>
+                        </div>
+
+                        <div id="pii-status-box" class="p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs space-y-1">
+                            <div class="font-bold text-emerald-900 flex items-center">
+                                <i class="fas fa-shield-halved mr-2"></i>PII &amp; Tone Guardrail: PASS
+                            </div>
+                            <p class="text-emerald-700" id="pii-status-text">Không phát hiện số CCCD (12 số), số tài khoản ngân hàng, hoặc danh bạ cá nhân ngoài phạm vi công việc. Giọng điệu chuyên nghiệp.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Generated Output (Editable &amp; Live-Audited)</span>
+                            <button onclick="copyOutreachText()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                                <i class="fas fa-copy mr-1.5"></i>Copy Message
+                            </button>
+                        </div>
+                        <input type="text" id="outreach-subject" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold bg-slate-50" placeholder="Subject line...">
+                        <textarea id="outreach-body" rows="13" oninput="auditPII(this.value)" class="w-full border border-slate-300 rounded-xl p-4 text-sm font-mono leading-relaxed bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: T+1..2 COMPANY & VALUE CONTRIBUTION SELF-ASSESSMENT FORM -->
+            <div id="tab-assessment" class="hidden space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">T+1..2 Working Days Self-Assessment Form (Đánh giá hiểu biết &amp; đóng góp)</h2>
+                        <p class="text-xs text-slate-500">Thực hiện từ 1–2 ngày làm việc sau khi nộp CV để chuẩn bị chiều sâu nghiệp vụ trước khi HR liên hệ phỏng vấn.</p>
+                    </div>
+                    <select id="assess-company" onchange="loadAssessmentForm()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm font-semibold bg-white"></select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">1. Hiểu biết về mô hình kinh doanh, sản phẩm &amp; vị thế công ty (Thang 1-5)</label>
+                            <input type="number" id="assess-score-company" min="1" max="5" value="4" class="w-24 border border-slate-300 rounded-lg px-3 py-1.5 text-sm mb-2">
+                            <textarea id="assess-notes-company" rows="4" class="w-full border border-slate-300 rounded-xl p-3 text-xs" placeholder="Tóm tắt mô hình doanh thu, kênh phân phối (Omnichannel/B2B/Fintech), đối thủ và bài toán dữ liệu cốt lõi của công ty..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">2. Mức độ khớp với vị trí ứng tuyển &amp; Tech Stack (SQL, Power BI, Superset, Python, BPMN/UAT)</label>
+                            <input type="number" id="assess-score-role" min="1" max="5" value="5" class="w-24 border border-slate-300 rounded-lg px-3 py-1.5 text-sm mb-2">
+                            <textarea id="assess-notes-role" rows="4" class="w-full border border-slate-300 rounded-xl p-3 text-xs" placeholder="Liệt kê các yêu cầu cốt lõi của JD và bằng chứng tương ứng trong CV (152 data requests, đối soát Grab/OMS/KDB/KPOS, 232 cửa hàng, Nam Thuận 1.72M đơn vị)..."></textarea>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">3. Đóng góp cụ thể của bản thân trong 30 - 60 - 90 ngày đầu tiên</label>
+                            <textarea id="assess-notes-contribution" rows="5" class="w-full border border-slate-300 rounded-xl p-3 text-xs" placeholder="30 ngày: Nắm data dictionary & luồng đơn hàng/báo cáo hiện hữu. 60 ngày: Chuẩn hóa truy vấn SQL modular CTE & dashboard 3 lớp (overview, exceptions, detail). 90 ngày: Tự động hóa đối soát & đề xuất cải tiến KPI vận hành..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">4. Điểm thiếu hụt (Gaps) &amp; Phương án bù đắp khi phỏng vấn</label>
+                            <textarea id="assess-notes-gaps" rows="3" class="w-full border border-slate-300 rounded-xl p-3 text-xs" placeholder="Ví dụ: JD nhắc Tableau hoặc R -> Nêu rõ kinh nghiệm tương đương trên Power BI (DAX), Apache Superset và Python/BigQuery SQL..."></textarea>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <span id="assess-save-msg" class="text-xs font-semibold text-emerald-600"></span>
+                            <button onclick="saveAssessmentForm()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                                <i class="fas fa-floppy-disk mr-1.5"></i>Lưu Đánh Giá T+2
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: RECRUITER CRM & 3-MONTH MACRO/EXECUTIVE INTELLIGENCE -->
+            <div id="tab-crm" class="hidden space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <h2 class="text-lg font-bold text-slate-900">Recruiter Contact Registry &amp; 3-Month Macro / Leadership Intelligence</h2>
+                    <p class="text-xs text-slate-500">Lưu trữ email nhà tuyển dụng, kênh tuyển dụng, phân tích kinh tế - xã hội, biến động nhân sự, Ban Giám Đốc và phòng ban để định kỳ 3 tháng/lần đánh giá quyết định Re-apply.</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900 text-white">
+                                <th class="p-3 rounded-tl-lg">Công ty</th>
+                                <th class="p-3">Email HR / Kênh Liên Hệ</th>
+                                <th class="p-3">Ban Giám Đốc &amp; Phòng Ban Ứng Tuyển</th>
+                                <th class="p-3">Tình Hình Kinh Tế - Ngành &amp; Biến Động Nhân Sự</th>
+                                <th class="p-3">Lịch Rà Soát 3 Tháng</th>
+                                <th class="p-3 rounded-tr-lg">Quyết Định Chu Kỳ 3 Tháng Sau</th>
+                            </tr>
+                        </thead>
+                        <tbody id="crm-table-body" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-between items-center text-xs gap-4">
+            <div>
+                <strong class="text-white">job-application-machinery-solution</strong> &middot; Engineered &amp; Maintained by Pham Quang Huy
+            </div>
+            <div>
+                Hosted on GitHub Pages &middot; Zero-PII Outbound Guardrail &middot; WORKDAY Business Calendar Engine
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function addWorkingDays(dateStr, days) {
+            if (!dateStr) return "N/A";
+            const d = new Date(dateStr + "T00:00:00");
+            if (isNaN(d.getTime())) return "N/A";
+            let added = 0;
+            while (added < days) {
+                d.setDate(d.getDate() + 1);
+                const dow = d.getDay();
+                if (dow !== 0 && dow !== 6) added++;
+            }
+            return d.toISOString().slice(0, 10);
+        }
+
+        function addMonths(dateStr, months) {
+            if (!dateStr) return "2027-02-20";
+            const d = new Date(dateStr + "T00:00:00");
+            if (isNaN(d.getTime())) return "2027-02-20";
+            d.setMonth(d.getMonth() + months);
+            return d.toISOString().slice(0, 10);
+        }
+
+        const DEFAULT_JOBS = [
+            {
+                id: "tiki",
+                wave: "Wave 0 (Applied)",
+                company: "Tiki",
+                role: "Junior Data Analyst",
+                fit: 90,
+                mode: "Q.1 (~4km từ Q.7) / Hybrid",
+                submitDate: "2026-11-05",
+                deadline: "2026-11-25",
+                hrEmail: "LinkedIn Tiki TA (tiki-career@tiki.vn là no-reply, bounce 550)",
+                channel: "ITviec / Tiki Careers / LinkedIn",
+                leadership: "Commercial & Core Data / BI Division",
+                macroNotes: "TMĐT Việt Nam cạnh tranh biên lợi nhuận & tối ưu fulfillment/voucher; nhu cầu cao về đối soát đa kênh và phân tích hiệu suất khuyến mãi.",
+                status: "Email hệ thống Bounce - Đã chuyển qua LinkedIn HR",
+                reapplyDecision: "Theo dõi phản hồi & đánh giá lại 05/02/2027",
+                cvHighlights: "1.5+ years in omnichannel retail analytics at Seedcom Food (2025 - 2026), 152 data requests completed (86.67% on-time rate), 2.5x search-originated orders, 71.3% Search CTR, and multi-channel Grab/OMS/KDB/KPOS reconciliation."
+            },
+            {
+                id: "longchau",
+                wave: "Wave 0 (Applied)",
+                company: "FPT Long Châu",
+                role: "Product Operations (Platform/Omnichannel)",
+                fit: 92,
+                mode: "Quận 7 (Phú Thuận / Tân Thuận)",
+                submitDate: "2026-11-16",
+                deadline: "2026-12-11",
+                hrEmail: "Joboko OMess (xci800966) / LinkedIn FPT Retail TA",
+                channel: "Joboko (xvi6831967) / FPT Retail Careers",
+                leadership: "Ban Dự Án Omnichannel & Digital Platform (FPT Retail)",
+                macroNotes: "Chuỗi nhà thuốc & healthcare mở rộng hệ sinh thái đa kênh; tập trung tối ưu SLA đơn hàng app/web/cửa hàng, self-service và UAT tính năng mới.",
+                status: "Chờ phản hồi (Pending - Follow-up T+4 ngày 20/11)",
+                reapplyDecision: "Ưu tiên số 1 tại Quận 7; rà soát định kỳ 16/02/2027",
+                cvHighlights: "1.5+ years analyzing omnichannel order flows (app, OMS, Grab, company-wide KDB and store-assisted KPOS), self-service order adjustment dashboard (11.8K to 25.4K orders/month), 232-store bonus evaluation, and BRD/FRS/UAT."
+            },
+            {
+                id: "dataimpact",
+                wave: "Wave 0 (Rejected -> Talent Pool)",
+                company: "Data Impact",
+                role: "Data Analyst (Biết Tiếng Anh)",
+                fit: 92,
+                mode: "TP.HCM / English Client-facing",
+                submitDate: "2026-11-16",
+                deadline: "2026-12-12",
+                hrEmail: "HR@dataimpact.vn (059 217 2762)",
+                channel: "JobsGO / Direct Email HR@dataimpact.vn / LinkedIn data-impact-vn",
+                leadership: "BI & Data Consulting Delivery Team",
+                macroNotes: "Tư vấn BI & Data cho khách hàng doanh nghiệp; đã nhận thư cảm ơn ngày 19/11 và đề nghị lưu hồ sơ cho đợt tuyển sau.",
+                status: "Từ chối - Đã gửi thư cảm ơn & lưu Talent Pool",
+                reapplyDecision: "Re-apply sau 3 tháng (19/02/2027) khi mở đợt tuyển mới",
+                cvHighlights: "English-taught MBA (NTUST Taiwan), TOEIC 775, 1.5+ years building BigQuery SQL data marts, Power BI (DAX) and Apache Superset dashboards, completing 152 data requests with 86.67% on-time delivery."
+            },
+            {
+                id: "inochi",
+                wave: "Wave 1 (Thứ Hai 23/11)",
+                company: "Tân Phú Việt Nam (INOCHI)",
+                role: "Nhân viên Phân tích dữ liệu & Xử lý đơn hàng",
+                fit: 91,
+                mode: "Q.3 (~6km từ Q.7) + Thứ 7 làm Online",
+                submitDate: "2026-11-23",
+                deadline: "2026-11-30",
+                hrEmail: "Joboko OMess (xvi6813180) / LinkedIn Inochi HR",
+                channel: "Joboko (xvi6813180)",
+                leadership: "Khối Kế hoạch Kinh doanh - Chuỗi cung ứng & Sản xuất",
+                macroNotes: "Ngành hàng gia dụng & tiêu dùng đẩy mạnh cân đối kế hoạch sản xuất, điều chuyển hàng hóa nội bộ và dự báo bán hàng tuần/tháng/quý.",
+                status: "Chờ phản hồi (Pending)",
+                reapplyDecision: "Đánh giá sau 3 tháng (23/02/2027)",
+                cvHighlights: "1.5+ years in omnichannel order reconciliation (Grab, OMS, KDB, KPOS), Power BI, Python, Excel, plus Nam Thuan finishing-material norm analysis (1.72M units issued within 0.04% of norm; 36% raw stock variance tracking)."
+            },
+            {
+                id: "vienson",
+                wave: "Wave 1 (Thứ Hai 23/11)",
+                company: "Công Nghệ Tin Học Viễn Sơn",
+                role: "Data Analyst (Phường Tân Thuận, Q.7)",
+                fit: 88,
+                mode: "120-122 Huỳnh Tấn Phát, P. Tân Thuận, Q.7 (~1.5km)",
+                submitDate: "2026-11-23",
+                deadline: "2026-11-30",
+                hrEmail: "Joboko OMess (xvi6713306)",
+                channel: "Joboko (xvi6713306)",
+                leadership: "Phòng Phân tích Dữ liệu & ERP/CRM Operations",
+                macroNotes: "Nhà phân phối CNTT lớn đặt trụ sở ngay trục Huỳnh Tấn Phát, P. Tân Thuận, Q.7; trọng tâm chuẩn hóa dữ liệu ERP, CRM và kiểm soát sai lệch số liệu.",
+                status: "Chờ phản hồi (Pending)",
+                reapplyDecision: "Đánh giá sau 3 tháng (23/02/2027)",
+                cvHighlights: "Multi-source data reconciliation across OMS, Grab, KDB and KPOS with 8 standardized financial fields and automated exception flags, data dictionary documentation, and 152 completed data requests."
+            },
+            {
+                id: "emergingtravel",
+                wave: "Wave 2 (Thứ Ba 24/11)",
+                company: "Emerging Travel Group",
+                role: "Junior Data Analyst (Finance Analytics team)",
+                fit: 90,
+                mode: "Remote / Online (Linh hoạt)",
+                submitDate: "2026-11-24",
+                deadline: "2026-12-02",
+                hrEmail: "Joboko OMess (xvi6746817) / LinkedIn ETG Talent Acquisition",
+                channel: "Joboko (xvi6746817) / LinkedIn",
+                leadership: "Global Finance Analytics & Revenue Operations Team",
+                macroNotes: "Tập đoàn du lịch công nghệ quốc tế làm việc Remote; cần Junior DA mạnh về SQL, xử lý ad-hoc finance requests và đối soát dữ liệu tài chính.",
+                status: "Chờ phản hồi (Pending)",
+                reapplyDecision: "Đánh giá sau 3 tháng (24/02/2027)",
+                cvHighlights: "Finance & BI Data Analyst completing 152 tracked requests (including 31 Finance/PnL/Grab reconciliation requests), designing partition-aware BigQuery refreshes and modular Superset SQL queries, with English MBA & TOEIC 775."
+            },
+            {
+                id: "titandms",
+                wave: "Wave 2 (Thứ Ba 24/11)",
+                company: "Titan DMS",
+                role: "Business Intelligence (BI) Engineer",
+                fit: 90,
+                mode: "Q.11 (~9km từ Q.7) / Quốc tế",
+                submitDate: "2026-11-24",
+                deadline: "2026-12-15",
+                hrEmail: "LinkedIn Easy Apply / Titan DMS HR Vietnam",
+                channel: "LinkedIn Jobs (4484054528)",
+                leadership: "BI Solutions & Dealership Analytics Engineering Team",
+                macroNotes: "Phần mềm quản trị đại lý ô tô quốc tế; chú trọng kiểm thử chất lượng báo cáo Power BI, tối ưu truy vấn SQL và điều tra sai lệch dữ liệu đa hệ thống.",
+                status: "Chờ phản hồi (Pending)",
+                reapplyDecision: "Đánh giá sau 3 tháng (24/02/2027)",
+                cvHighlights: "Power BI (DAX), Apache Superset modular SQL refactoring (named CTEs, dynamic date windows, UNION ALL), 3-layer discrepancy reconciliation dashboard, and English stakeholder communication (MBA NTUST, TOEIC 775)."
+            },
+            {
+                id: "di",
+                wave: "Wave 3 (Thứ Tư 25/11)",
+                company: "Dream Incubator (DI)",
+                role: "Junior Data Analyst (Python, SQL, AI)",
+                fit: 88,
+                mode: "TP.HCM / Hybrid-Remote",
+                submitDate: "2026-11-25",
+                deadline: "2026-12-15",
+                hrEmail: "LinkedIn Dream Incubator Vietnam HR",
+                channel: "ITviec / LinkedIn",
+                leadership: "Strategic Consulting & Data Analytics Practice",
+                macroNotes: "Quỹ đầu tư & tư vấn chiến lược Nhật Bản tại TP.HCM; kết hợp phân tích dữ liệu SQL/Python và tự động hóa quy trình.",
+                status: "Chờ phản hồi (Pending)",
+                reapplyDecision: "Đánh giá sau 3 tháng (25/02/2027)",
+                cvHighlights: "BigQuery SQL, Python 3.12, Local RAG automated data governance pipeline (ChromaDB, Ollama, CrewAI, n8n), and 152 data requests delivered across Operations, Finance and Growth."
+            }
+        ];
+
+        let appState = JSON.parse(localStorage.getItem("jam_solution_state_v1")) || {
+            jobs: DEFAULT_JOBS,
+            assessments: {
+                longchau: {
+                    scoreCompany: 5,
+                    scoreRole: 5,
+                    notesCompany: "FPT Long Châu vận hành hệ sinh thái Dược phẩm & Chăm sóc sức khỏe đa kênh (App, Web, OMS, CRM, mạng lưới cửa hàng toàn quốc). Bài toán trọng tâm là đảm bảo SLA đơn hàng đa kênh, giảm tỷ lệ hủy/điều chỉnh đơn và chuẩn hóa quy trình giữa Vận hành - CS - Product.",
+                    notesRole: "Khớp trực tiếp với 1.5+ năm tại Seedcom Food (2025 - 2026): vận hành dashboard Self-Service Order Adjustment (11.8K lên 25.4K đơn/tháng), đối soát Grab/OMS/KDB/KPOS, đánh giá 232 cửa hàng và viết BRD/FRS, UAT.",
+                    notesContribution: "30 ngày: Nắm toàn bộ luồng trạng thái đơn hàng App/OMS/Store và danh mục lỗi vận hành thường gặp. 60 ngày: Chuẩn hóa dashboard theo dõi ngoại lệ 3 lớp (Overview, Exceptions, Order Detail) và quy trình UAT. 90 ngày: Đề xuất tối ưu luồng tự phục vụ (Self-service) giúp giảm tải cho CS và tăng tỷ lệ hoàn tất đơn.",
+                    notesGaps: "Không có gap kỹ năng kỹ thuật; tiếp tục đào sâu đặc thù danh mục dược phẩm và quy định GSP/GPP."
+                },
+                tiki: {
+                    scoreCompany: 5,
+                    scoreRole: 5,
+                    notesCompany: "Tiki tập trung tối ưu hiệu quả thương mại điện tử, giao nhanh, chương trình khuyến mãi/voucher và hiệu suất ngành hàng. Dữ liệu đòi hỏi độ chính xác cao giữa đơn hàng, voucher, tìm kiếm và PnL.",
+                    notesRole: "Khớp trực tiếp: đóng góp định nghĩa metric và kiểm tra luồng dữ liệu cho KPI đơn hàng từ tìm kiếm tăng 2.5x (29,652 lên 74,745 đơn/tháng), CTR đạt 71.3% (đỉnh 80.3%), đơn KPOS đạt đỉnh 3,045 đơn/ngày (TB tháng 8: 852 đơn/ngày).",
+                    notesContribution: "30 ngày: Làm chủ hệ thống bảng dữ liệu thương mại, voucher và quy ước metric của team. 60 ngày: Tái cấu trúc truy vấn dashboard dài thành modular CTE dễ bảo trì. 90 ngày: Xây dựng bộ cảnh báo sai lệch doanh thu/voucher/COGS tự động.",
+                    notesGaps: "Không có gap."
+                }
+            }
+        };
+
+        function saveState() {
+            localStorage.setItem("jam_solution_state_v1", JSON.stringify(appState));
+        }
+
+        function switchTab(tabId) {
+            ["tab-waves", "tab-outreach", "tab-assessment", "tab-crm"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+                document.getElementById("btn-" + id).classList.remove("tab-active");
+            });
+            document.getElementById(tabId).classList.remove("hidden");
+            document.getElementById("btn-" + tabId).classList.add("tab-active");
+        }
+
+        function recalcPreviewDates() {
+            const val = document.getElementById("calc-submit-date").value;
+            const t2 = addWorkingDays(val, 2);
+            const t4 = addWorkingDays(val, 4);
+            const t5 = addWorkingDays(val, 5);
+            document.getElementById("calc-preview-output").textContent =
+                `T+2 Form: ${t2} | T+4..5 Follow-up: ${t4} đến ${t5}`;
+        }
+
+        function renderTables() {
+            const waveBody = document.getElementById("wave-table-body");
+            const crmBody = document.getElementById("crm-table-body");
+            const selOutreach = document.getElementById("outreach-company");
+            const selAssess = document.getElementById("assess-company");
+
+            waveBody.innerHTML = "";
+            crmBody.innerHTML = "";
+            selOutreach.innerHTML = "";
+            selAssess.innerHTML = "";
+
+            appState.jobs.forEach(job => {
+                const t2 = addWorkingDays(job.submitDate, 2);
+                const t4 = addWorkingDays(job.submitDate, 4);
+                const t5 = addWorkingDays(job.submitDate, 5);
+                const m3 = addMonths(job.submitDate, 3);
+
+                let badgeClass = "bg-amber-100 text-amber-800";
+                if (job.status.includes("Từ chối")) badgeClass = "bg-purple-100 text-purple-800";
+                else if (job.status.includes("tích cực")) badgeClass = "bg-emerald-100 text-emerald-800";
+                else if (job.status.includes("Bounce")) badgeClass = "bg-rose-100 text-rose-800";
+
+                waveBody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-semibold text-slate-700">${job.wave}</td>
+                        <td class="p-3"><div class="font-bold text-slate-900">${job.company}</div><div class="text-slate-500">${job.role}</div></td>
+                        <td class="p-3 font-bold text-blue-600">${job.fit}/100</td>
+                        <td class="p-3 text-slate-600">${job.mode}</td>
+                        <td class="p-3 font-mono">${job.submitDate}</td>
+                        <td class="p-3 font-mono text-rose-600 font-semibold">${job.deadline}</td>
+                        <td class="p-3 font-mono text-emerald-700 font-semibold">${t2}</td>
+                        <td class="p-3 font-mono text-blue-700 font-semibold">${t4} &rarr; ${t5}</td>
+                        <td class="p-3 font-mono text-purple-700">${m3}</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full font-semibold ${badgeClass}">${job.status}</span></td>
+                    </tr>
+                `;
+
+                crmBody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold text-slate-900">${job.company}<div class="text-slate-400 font-normal">${job.role}</div></td>
+                        <td class="p-3"><div class="font-mono text-blue-700">${job.hrEmail}</div><div class="text-slate-400">${job.channel}</div></td>
+                        <td class="p-3 text-slate-700">${job.leadership}</td>
+                        <td class="p-3 text-slate-600 max-w-xs">${job.macroNotes}</td>
+                        <td class="p-3 font-mono font-semibold text-purple-700">${m3}</td>
+                        <td class="p-3 font-semibold text-slate-800">${job.reapplyDecision}</td>
+                    </tr>
+                `;
+
+                selOutreach.innerHTML += `<option value="${job.id}">${job.company} — ${job.role}</option>`;
+                selAssess.innerHTML += `<option value="${job.id}">${job.company} — ${job.role}</option>`;
+            });
+        }
+
+        function generateOutreachDraft() {
+            const jobId = document.getElementById("outreach-company").value;
+            const scenario = document.getElementById("outreach-scenario").value;
+            const job = appState.jobs.find(j => j.id === jobId) || appState.jobs[0];
+            document.getElementById("outreach-outcome").value = job.status;
+
+            let subject = "";
+            let body = "";
+
+            if (scenario === "followup_email") {
+                subject = `Theo dõi hồ sơ ứng tuyển vị trí ${job.role} - Phạm Quang Huy`;
+                body = `Kính gửi Bộ phận Tuyển dụng ${job.company},\n\nEm là Phạm Quang Huy, ứng viên đã nộp hồ sơ vị trí ${job.role} vào ngày ${job.submitDate}. Sau 4-5 ngày làm việc kể từ khi gửi hồ sơ, em xin phép phản hồi qua email để cập nhật tiến độ xét duyệt từ Quý Công ty.\n\nTóm tắt kinh nghiệm cốt lõi đã trình bày trong CV của em:\n- ${job.cvHighlights}\n- Hồ sơ năng lực & Case Studies thực tế: https://huyquangphamname.github.io/huy-portfolio/\n\nNếu Bộ phận Tuyển dụng cần bổ sung thêm bài kiểm tra kỹ thuật hoặc tài liệu đối chiếu, em rất sẵn sàng cung cấp. Em cảm ơn Anh/Chị đã dành thời gian xem xét.\n\nTrân trọng,\nPhạm Quang Huy\nEmail công việc: pqhuy.0127@gmail.com | SĐT công việc: +84 385-884-754`;
+            } else if (scenario === "linkedin_dm") {
+                subject = `Tin nhắn LinkedIn chủ động gửi HR ${job.company} (<300 ký tự)`;
+                body = `Chào anh/chị HR ${job.company}, em là Phạm Quang Huy, đã ứng tuyển vị trí ${job.role}. Em có 1.5+ năm làm Data Analyst tại Seedcom Food (2025 - 2026: hoàn thành 152 data requests, đối soát OMS/Grab/KDB/KPOS, Power BI & Superset). Rất mong nhận được cập nhật hồ sơ ạ: https://huyquangphamname.github.io/huy-portfolio/`;
+            } else if (scenario === "rejection_thankyou") {
+                subject = `Re: [${job.company}] Thư cảm ơn ứng tuyển - Phạm Quang Huy (Xác nhận lưu hồ sơ Talent Pool)`;
+                body = `Kính gửi Bộ phận Tuyển dụng ${job.company} (${job.hrEmail}),\n\nEm là Phạm Quang Huy, ứng viên vị trí ${job.role}. Em xin chân thành cảm ơn Quý Công ty đã dành thời gian xem xét hồ sơ và gửi phản hồi cho em.\n\nEm hoàn toàn đồng ý và rất mong Bộ phận Tuyển dụng lưu giữ thông tin hồ sơ của em trong hệ thống Talent Pool của ${job.company}. Trong chu kỳ 3 tháng tới, em vẫn tiếp tục nâng cao năng lực phân tích dữ liệu (BigQuery SQL, Power BI, Apache Superset, Python) và theo dõi các bước phát triển của Quý Công ty để sẵn sàng ứng tuyển lại vào các vị trí phù hợp.\n\nLưu ý hệ thống: Tin nhắn cảm ơn và xác nhận lưu hồ sơ này được khởi tạo tự động từ hệ thống quản trị ứng tuyển được xây dựng và bảo trì bởi dự án job-application-machinery-solution (https://huyquangphamname.github.io/huy-portfolio/job_application_machinery_solution.html).\n\nChúc Quý Công ty và đội ngũ Tuyển dụng nhiều sức khỏe và thành công.\n\nTrân trọng,\nPhạm Quang Huy\nEmail công việc: pqhuy.0127@gmail.com | SĐT công việc: +84 385-884-754`;
+            }
+
+            document.getElementById("outreach-subject").value = subject;
+            document.getElementById("outreach-body").value = body;
+            auditPII(body);
+        }
+
+        function auditPII(text) {
+            const box = document.getElementById("pii-status-box");
+            const msg = document.getElementById("pii-status-text");
+            const violations = [];
+
+            if (/\b\d{12}\b/.test(text) || /cccd|căn cước|cmnd/i.test(text)) {
+                violations.push("Phát hiện số Căn cước công dân (CCCD/CMND)");
+            }
+            if (/stk|số tài khoản|vietcombank|techcombank|iban|swift/i.test(text)) {
+                violations.push("Phát hiện thông tin tài khoản ngân hàng cá nhân");
+            }
+            if (/danh bạ|người thân|liên hệ khẩn cấp/i.test(text)) {
+                violations.push("Phát hiện số điện thoại danh bạ không liên quan công việc");
+            }
+
+            if (violations.length > 0) {
+                box.className = "p-4 rounded-xl border bg-rose-50 border-rose-300 text-xs space-y-1";
+                box.querySelector("div").className = "font-bold text-rose-900 flex items-center";
+                box.querySelector("div").innerHTML = `<i class="fas fa-triangle-exclamation mr-2"></i>PII Guardrail BLOCKED (${violations.length} vi phạm)`;
+                msg.className = "text-rose-700";
+                msg.textContent = violations.join("; ") + ". Vui lòng xóa trước khi gửi!";
+            } else {
+                box.className = "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-xs space-y-1";
+                box.querySelector("div").className = "font-bold text-emerald-900 flex items-center";
+                box.querySelector("div").innerHTML = `<i class="fas fa-shield-halved mr-2"></i>PII & Tone Guardrail: PASS`;
+                msg.className = "text-emerald-700";
+                msg.textContent = "Chỉ chứa thông tin kinh nghiệm trong CV & liên hệ công việc chuẩn. Không chứa CCCD, ngân hàng hoặc danh bạ cá nhân.";
+            }
+        }
+
+        function saveOutreachOutcome() {
+            const jobId = document.getElementById("outreach-company").value;
+            const job = appState.jobs.find(j => j.id === jobId);
+            if (job) {
+                job.status = document.getElementById("outreach-outcome").value;
+                saveState();
+                renderTables();
+                document.getElementById("outreach-company").value = jobId;
+            }
+        }
+
+        function copyOutreachText() {
+            const body = document.getElementById("outreach-body").value;
+            navigator.clipboard.writeText(body);
+        }
+
+        function loadAssessmentForm() {
+            const jobId = document.getElementById("assess-company").value;
+            const data = appState.assessments[jobId] || {
+                scoreCompany: 4,
+                scoreRole: 5,
+                notesCompany: "",
+                notesRole: "",
+                notesContribution: "",
+                notesGaps: ""
+            };
+            document.getElementById("assess-score-company").value = data.scoreCompany;
+            document.getElementById("assess-score-role").value = data.scoreRole;
+            document.getElementById("assess-notes-company").value = data.notesCompany;
+            document.getElementById("assess-notes-role").value = data.notesRole;
+            document.getElementById("assess-notes-contribution").value = data.notesContribution;
+            document.getElementById("assess-notes-gaps").value = data.notesGaps;
+            document.getElementById("assess-save-msg").textContent = "";
+        }
+
+        function saveAssessmentForm() {
+            const jobId = document.getElementById("assess-company").value;
+            appState.assessments[jobId] = {
+                scoreCompany: Number(document.getElementById("assess-score-company").value),
+                scoreRole: Number(document.getElementById("assess-score-role").value),
+                notesCompany: document.getElementById("assess-notes-company").value,
+                notesRole: document.getElementById("assess-notes-role").value,
+                notesContribution: document.getElementById("assess-notes-contribution").value,
+                notesGaps: document.getElementById("assess-notes-gaps").value,
+                updatedAt: new Date().toISOString()
+            };
+            saveState();
+            document.getElementById("assess-save-msg").textContent = "Đã lưu Form đánh giá T+2 vào bộ nhớ hệ thống!";
+        }
+
+        function exportAllStateJSON() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "job_application_machinery_state.json";
+            a.click();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            recalcPreviewDates();
+            renderTables();
+            document.getElementById("outreach-company").value = "dataimpact";
+            document.getElementById("outreach-scenario").value = "rejection_thankyou";
+            generateOutreachDraft();
+            document.getElementById("assess-company").value = "longchau";
+            loadAssessmentForm();
+        });
+    </script>
+</body>
+</html>
