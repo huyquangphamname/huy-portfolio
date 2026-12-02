@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Study: IELTS EOS ("Learn with Danielle") — PostgreSQL 17 + pgvector &amp; Teacher SLA Copilot</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+  code, pre, .font-mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  .card-hover { transition: transform .2s ease, box-shadow .2s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12); }
+</style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Sticky Navigation (Zero-Orphan Bidirectional Breadcrumb) -->
+  <nav class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="text-xl font-bold text-slate-900 tracking-tight">Portfolio<span class="text-blue-600">.BA</span></a>
+        <span class="hidden md:inline text-slate-300">/</span>
+        <a href="flagship_data_products_2026.html#ielts-eos" class="hidden md:inline text-xs font-medium text-slate-500 hover:text-indigo-600 transition">Flagship 2026</a>
+        <span class="hidden md:inline text-slate-300">/</span>
+        <span class="hidden md:inline text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">IELTS EOS</span>
+      </div>
+      <div class="hidden lg:flex items-center space-x-5 text-xs font-semibold text-slate-600">
+        <a href="#executive-summary" class="hover:text-emerald-600 transition">Executive Summary</a>
+        <a href="#architecture" class="hover:text-emerald-600 transition">4-Agent EOS</a>
+        <a href="#sandbox-queries" class="hover:text-emerald-600 transition">Queries A–D</a>
+        <a href="#core-drills" class="hover:text-emerald-600 transition">Drills 1 &amp; 2</a>
+        <a href="#verification" class="hover:text-emerald-600 transition">DBRE Proof</a>
+      </div>
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-slate-900">&larr; Projects</a>
+        <a href="mailto:pqhuy.0127@gmail.com" class="bg-slate-900 text-white px-3.5 py-2 rounded-md text-xs font-semibold hover:bg-slate-800 transition">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="executive-summary" class="bg-white border-b border-slate-200 pt-10 pb-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-5">
+        <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-emerald-800 bg-emerald-100">
+          Case Study #2 &middot; EdTech Data Product &amp; PostgreSQL 17 DBRE
+        </span>
+        <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-bold text-indigo-800 bg-indigo-100">
+          PostgreSQL 17 &middot; SKIP LOCKED &middot; pgvector HNSW &middot; PDPL Decree 13 Safe
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-5">
+        IELTS EOS ("Learn with Danielle") — Teacher Roster Copilot &amp; 4-Tier Learning Analytics
+      </h1>
+      <p class="text-base md:text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8">
+        <strong>IELTS EOS</strong> (<em>Education Operating System</em>) shifts IELTS center operations from passive end-of-course payroll sheets to an event-driven <strong>PostgreSQL 17 + pgvector</strong> platform—eliminating a <strong>42.8% mid-course visibility blind spot</strong>, automating <strong>&lt;24h Daily Challenge grading SLAs</strong> and <strong>&le;2 reschedule quotas</strong>, and surfacing personalized adaptive band-up drills.
+      </p>
+
+      <!-- KPI Strip (Transparent Separation: Real T10.2026 Diagnostic vs. Verified PG17 Sandbox) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left max-w-4xl mx-auto">
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+          <div class="text-xs font-semibold text-rose-700 uppercase tracking-wider">Mid-Course Blind Spot</div>
+          <div class="text-2xl font-extrabold text-rose-900 mt-1">42.8%</div>
+          <div class="text-xs text-rose-800 mt-1">59/138 T10.2026 teachers had no finished cohort (43.0% in 100-row sandbox)</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Tier 4 Benchmark</div>
+          <div class="text-2xl font-extrabold text-emerald-900 mt-1">93.8% / 94%</div>
+          <div class="text-xs text-emerald-800 mt-1">Sandbox Tier 4 (93.8%) &amp; Danielle T10.2026 baseline (94%) vs. 78.6% avg</div>
+        </div>
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+          <div class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">SKIP LOCKED Concurrency</div>
+          <div class="text-2xl font-extrabold text-indigo-900 mt-1">0 Overlaps</div>
+          <div class="text-xs text-indigo-800 mt-1">2 live PG17 workers claimed 10 jobs concurrently (0 deadlocks)</div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div class="text-xs font-semibold text-amber-800 uppercase tracking-wider">PDPL Privacy Guardrail</div>
+          <div class="text-2xl font-extrabold text-amber-900 mt-1">0 PII</div>
+          <div class="text-xs text-amber-900 mt-1">100% synthetic pseudonymous IDs (<code>TCH-001..100</code>, <code>LRN-1001+</code>)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+    <!-- Section 1: Problem Context & Evidence Hygiene -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Section 1 &middot; Problem Diagnosis</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Why Legacy Payroll Sheets Hide Mid-Course Drop-Off &amp; Burn Out Teachers</h2>
+        </div>
+        <span class="text-xs font-mono bg-slate-100 text-slate-600 px-3 py-1 rounded-full">Source: T10.2026 Cohort (N=138) + BVH Policy</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 leading-relaxed">
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-2">
+          <h3 class="font-bold text-slate-900"><i class="fas fa-eye-slash text-rose-500 mr-2"></i>Operational Blind Spot (42.8%)</h3>
+          <p>
+            Diagnostic analysis of the anonymized <strong>T10.2026 instructor payroll dataset (N = 138)</strong> revealed that <strong>59/138 teachers (42.8%)</strong> had no completed cohort inside the monthly billing window and defaulted to Tier 3—hiding mid-course learner drop-off until after courses ended.
+          </p>
+          <p>
+            Among active instructors with finished classes, band-up outcomes ranged sharply from <strong>29%–67% (Tier 1)</strong> to <strong>94%+ with a 10.0/10 score (Tier 4, Danielle's benchmark)</strong> around a <strong>78.6%</strong> mean.
+          </p>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 space-y-2">
+          <h3 class="font-bold text-slate-900"><i class="fas fa-clock text-amber-500 mr-2"></i>Manual Teacher SLA Friction (BVH Rules)</h3>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li><strong>24-Hour Daily Challenge (DC) Grading SLA:</strong> Missed deadlines trigger 3-tier penalties (Zalo warning &rarr; Email with 3-day grace &rarr; compliance score dropped to floor <code>5</code> and payroll deduction).</li>
+            <li><strong>Strict &le;2 Reschedules / Course Cap:</strong> Teachers must manually email operations and collect 100% learner confirmation; a 3rd reschedule requires formal approval.</li>
+            <li><strong>No Proactive Learner Intervention:</strong> Error patterns (Grammar, Lexical, Coherence) live in ad-hoc notes instead of structured embeddings for adaptive drills.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-900">
+        <strong><i class="fas fa-shield-halved mr-1.5"></i>Evidence &amp; Privacy Transparency Note:</strong> All real diagnostic rates (<code>N=138</code>, <code>42.8%</code>, <code>78.6%</code>, <code>94%</code>, BVH SLA rules) come from anonymized T10.2026 operational records. All SQL executions below were run live on <code>2026-12-02</code> against a dedicated Docker <strong>PostgreSQL 17 + pgvector</strong> staging sandbox (<code>ielts-eos-pg17-sandbox</code>) seeded with a <strong>100-teacher proportional synthetic snapshot</strong> (<code>0</code> real names or student PII per Vietnam PDPL Decree 13).
+      </div>
+    </section>
+
+    <!-- Section 2: 4-Agent IELTS EOS Architecture -->
+    <section id="architecture" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Section 2 &middot; System Architecture</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">4-Tier Event-Driven Ecosystem on PostgreSQL 17 + pgvector</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 card-hover space-y-2">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold">1</div>
+          <h3 class="text-sm font-bold text-slate-900">Reporting Agent</h3>
+          <p class="text-slate-600 leading-relaxed">Tracks session-level <code>cohort_sessions</code> (live <code>mid_course_health_score</code>, <code>drop_off_pct</code>, <code>reschedules_used</code>), eliminating the 42.8% payroll blind spot.</p>
+          <div class="pt-1 font-mono text-[11px] text-blue-700">Table: cohort_sessions</div>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 card-hover space-y-2">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold">2</div>
+          <h3 class="text-sm font-bold text-slate-900">Diagnosing Agent</h3>
+          <p class="text-slate-600 leading-relaxed">Analyzes granular <code>event_log</code> cascades across 5 IELTS skills to isolate 20–24h grading warnings, &gt;24h SLA breaches, and reschedule surges.</p>
+          <div class="pt-1 font-mono text-[11px] text-amber-800">Table: event_log</div>
+        </div>
+        <div class="p-5 rounded-xl bg-emerald-50 border border-emerald-200 card-hover space-y-2">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold">3</div>
+          <h3 class="text-sm font-bold text-emerald-950">Teacher SLA Queue</h3>
+          <p class="text-emerald-900 leading-relaxed">PostgreSQL <code>SELECT ... FOR UPDATE SKIP LOCKED</code> job queue dispatching automated &lt;24h reminders and &le;2 reschedule confirmation flows with zero deadlocks.</p>
+          <div class="pt-1 font-mono text-[11px] text-emerald-800">Table: job_queue</div>
+        </div>
+        <div class="p-5 rounded-xl bg-indigo-50 border border-indigo-200 card-hover space-y-2">
+          <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold">4</div>
+          <h3 class="text-sm font-bold text-indigo-950">Optimization (pgvector)</h3>
+          <p class="text-indigo-900 leading-relaxed">HNSW cosine similarity (<code>&lt;=&gt;</code>) over <code>error_embeddings</code> matches Grammar, Lexical, Coherence, and Phonetic gaps to motivating band-up drills.</p>
+          <div class="pt-1 font-mono text-[11px] text-indigo-800">Table: error_embeddings</div>
+        </div>
+      </div>
+
+      <!-- Architecture Flow Strip -->
+      <div class="bg-slate-900 text-slate-100 rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>LMS Session Events (session_start, dc_submit, grade_assigned, reschedule_request)
+  │
+  ├──▶ [1. Reporting]     cohort_sessions (100 rows) ──▶ Surfaces 43% mid-course blind spot &amp; 9 at-risk cohorts
+  ├──▶ [2. Diagnosing]    event_log (240 rows)       ──▶ Detects 20–24h warnings (8) &amp; &gt;24h SLA breaches (8)
+  ├──▶ [3. SLA Queue]     job_queue (24 rows)        ──▶ Concurrent workers claim jobs via FOR UPDATE SKIP LOCKED (0 overlap)
+  └──▶ [4. Optimization]  error_embeddings (32 vec)  ──▶ pgvector HNSW (&lt;=&gt;) surfaces Top-5 adaptive band-up drills</pre>
+      </div>
+    </section>
+
+    <!-- Section 3: Live PG17 Sandbox Verification (Queries A–D) -->
+    <section id="sandbox-queries" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Section 3 &middot; Live PostgreSQL 17 Proof</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Executed Verification Queries (A, B, C &amp; D)</h2>
+        </div>
+        <span class="text-xs font-mono bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Verified Live: 2026-12-02 21:29 ICT &middot; pgvector/pgvector:pg17</span>
+      </div>
+
+      <!-- Visual Charts Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Query A — Tier Band-Up % vs. Mid-Course Blind Spot %</h3>
+          <p class="text-xs text-slate-500 mb-3">100-row proportional staging snapshot (<code>T10.2026</code>): Tier 4 hits <strong>93.8%</strong> band-up vs. Tier 1 <strong>48.0%</strong> while 40–50% of cohorts remain in-progress.</p>
+          <canvas id="tierChart" height="210"></canvas>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <h3 class="text-sm font-bold text-slate-900 mb-1">Query B — Average Daily Challenge Grading Lag by Skill (Hours)</h3>
+          <p class="text-xs text-slate-500 mb-3">240 <code>event_log</code> entries (48 graded events): <strong>Speaking (16.40h)</strong> and <strong>Reading (16.10h)</strong> show the highest average grading lag.</p>
+          <canvas id="lagChart" height="210"></canvas>
+        </div>
+      </div>
+
+      <!-- Query A Output -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-slate-900">Query A — Reporting: Mid-Course Blind Spot &amp; Tier Band-Up Split</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 font-semibold">
+              <tr>
+                <th class="px-4 py-2.5">Salary Tier</th>
+                <th class="px-4 py-2.5">Teachers</th>
+                <th class="px-4 py-2.5">In-Progress Blind Spot</th>
+                <th class="px-4 py-2.5">% No Finished Cohort</th>
+                <th class="px-4 py-2.5">Avg Finished Band-Up %</th>
+                <th class="px-4 py-2.5">Avg Live Health Score</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white font-mono">
+              <tr><td class="px-4 py-2 font-sans font-semibold">Tier 1</td><td class="px-4 py-2">14</td><td class="px-4 py-2">7</td><td class="px-4 py-2 text-rose-700 font-bold">50.0%</td><td class="px-4 py-2">48.0%</td><td class="px-4 py-2">0.835</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Tier 2</td><td class="px-4 py-2">13</td><td class="px-4 py-2">6</td><td class="px-4 py-2 text-amber-700 font-bold">46.2%</td><td class="px-4 py-2">67.6%</td><td class="px-4 py-2">0.842</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Tier 3</td><td class="px-4 py-2">53</td><td class="px-4 py-2">22</td><td class="px-4 py-2">41.5%</td><td class="px-4 py-2">80.4%</td><td class="px-4 py-2">0.842</td></tr>
+              <tr class="bg-emerald-50/70"><td class="px-4 py-2 font-sans font-bold text-emerald-900">Tier 4 (Danielle Benchmark)</td><td class="px-4 py-2">20</td><td class="px-4 py-2">8</td><td class="px-4 py-2">40.0%</td><td class="px-4 py-2 text-emerald-800 font-bold">93.8%</td><td class="px-4 py-2">0.836</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Query B Output -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-slate-900">Query B — Diagnosing: 24h Daily Challenge Grading Lag &amp; Reschedule Volume</h3>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 font-semibold">
+              <tr>
+                <th class="px-4 py-2.5">Skill Domain</th>
+                <th class="px-4 py-2.5">Graded Events</th>
+                <th class="px-4 py-2.5">Avg DC Lag (h)</th>
+                <th class="px-4 py-2.5">Warn (20–24h)</th>
+                <th class="px-4 py-2.5">Breach (&gt;24h)</th>
+                <th class="px-4 py-2.5">Reschedule Events</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white font-mono">
+              <tr><td class="px-4 py-2 font-sans font-semibold">Speaking</td><td class="px-4 py-2">10</td><td class="px-4 py-2 font-bold text-rose-700">16.40h</td><td class="px-4 py-2">2</td><td class="px-4 py-2 text-rose-700 font-bold">2</td><td class="px-4 py-2">10</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Grammar</td><td class="px-4 py-2">10</td><td class="px-4 py-2">15.52h</td><td class="px-4 py-2">1</td><td class="px-4 py-2 text-rose-700 font-bold">2</td><td class="px-4 py-2">10</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Listening</td><td class="px-4 py-2">10</td><td class="px-4 py-2">14.62h</td><td class="px-4 py-2">1</td><td class="px-4 py-2 text-rose-700 font-bold">2</td><td class="px-4 py-2">9</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Reading</td><td class="px-4 py-2">8</td><td class="px-4 py-2">16.10h</td><td class="px-4 py-2">2</td><td class="px-4 py-2">1</td><td class="px-4 py-2">10</td></tr>
+              <tr><td class="px-4 py-2 font-sans font-semibold">Writing</td><td class="px-4 py-2">10</td><td class="px-4 py-2">13.48h</td><td class="px-4 py-2">2</td><td class="px-4 py-2">1</td><td class="px-4 py-2">9</td></tr>
+              <tr class="bg-slate-50 font-bold"><td class="px-4 py-2 font-sans">Total (240 Event Log)</td><td class="px-4 py-2">48</td><td class="px-4 py-2">15.19h</td><td class="px-4 py-2 text-amber-700">8</td><td class="px-4 py-2 text-rose-700">8</td><td class="px-4 py-2">48</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Query C & Query D Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400 uppercase">Query C &middot; Live Concurrency Test</span>
+            <span class="text-[11px] font-mono bg-emerald-900/60 text-emerald-300 px-2 py-0.5 rounded">PASS &middot; 0 Overlap</span>
+          </div>
+          <p class="text-xs text-slate-300">2 concurrent Python worker threads opened simultaneous transactions with <code>FOR UPDATE SKIP LOCKED LIMIT 5</code> (holding lock 1.2s before COMMIT):</p>
+          <pre class="text-xs font-mono text-emerald-300 bg-slate-950 p-3 rounded-lg overflow-x-auto">Worker 1 claimed job_ids: [18, 17, 16, 15, 14]
+Worker 2 claimed job_ids: [13, 12, 11, 10, 9]
+Overlap count:            0 (Expected: 0)
+Deadlocks detected:       0</pre>
+        </div>
+
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-indigo-400 uppercase">Query D &middot; pgvector HNSW (&lt;=&gt;)</span>
+            <span class="text-[11px] font-mono bg-indigo-900/60 text-indigo-300 px-2 py-0.5 rounded">cosine_dist = 0.0176</span>
+          </div>
+          <p class="text-xs text-slate-300">Top-5 semantic matches from 32 <code>error_embeddings</code> vectors (sandbox uses <code>vector(16)</code> HNSW; prod swaps to <code>vector(1536)</code> with same SQL):</p>
+          <pre class="text-xs font-mono text-indigo-200 bg-slate-950 p-3 rounded-lg overflow-x-auto">error_id | learner  | category | band     | drill         | dist
+---------+----------+----------+----------+---------------+-------
+       8 | LRN-1009 | Grammar  | 5.0→6.5  | DRILL-GRAM-08 | 0.0176
+      28 | LRN-1029 | Grammar  | 5.0→6.5  | DRILL-GRAM-28 | 0.0176
+      20 | LRN-1021 | Grammar  | 5.0→6.5  | DRILL-GRAM-20 | 0.0176
+      12 | LRN-1013 | Grammar  | 5.0→6.5  | DRILL-GRAM-12 | 0.0176
+      16 | LRN-1017 | Grammar  | 5.0→6.5  | DRILL-GRAM-16 | 0.0176</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Executed Core SQL Drills (Drill 1 & Drill 2) -->
+    <section id="core-drills" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Section 4 &middot; Executed Production Core Drills</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Drill 1 (BVH Quota Detector) &amp; Drill 2 (Atomic SLA Queue Claim)</h2>
+        </div>
+        <span class="text-xs font-mono bg-slate-100 text-slate-700 px-3 py-1 rounded-full">Executed: 2026-12-02 21:43:23 ICT</span>
+      </div>
+
+      <!-- Drill 1 -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Drill 1 — BVH Reschedule Quota (&ge;2/2) &amp; Mid-Course At-Risk Detector (9 Real Rows)</h3>
+        <p class="text-sm text-slate-600">
+          Queries active <code>in_progress</code> cohorts (the 43% blind spot invisible to end-of-course payroll) to isolate <strong>6 cohorts hitting the 2/2 reschedule ceiling</strong> (including two Tier 4 teachers) plus <strong>3 mid-course drop-off/health alerts</strong> requiring proactive intervention.
+        </p>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="min-w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 font-semibold">
+              <tr>
+                <th class="px-3 py-2.5">Session ID</th>
+                <th class="px-3 py-2.5">Teacher</th>
+                <th class="px-3 py-2.5">Tier</th>
+                <th class="px-3 py-2.5">Cohort</th>
+                <th class="px-3 py-2.5">Reschedules</th>
+                <th class="px-3 py-2.5">Drop-Off %</th>
+                <th class="px-3 py-2.5">Health</th>
+                <th class="px-3 py-2.5">Intervention Reason</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white font-mono">
+              <tr><td class="px-3 py-2">SES-T10-021</td><td class="px-3 py-2">TCH-021</td><td class="px-3 py-2">2</td><td class="px-3 py-2">COH-2026-021</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">12.50%</td><td class="px-3 py-2">0.800</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr><td class="px-3 py-2">SES-T10-098</td><td class="px-3 py-2">TCH-098</td><td class="px-3 py-2">4</td><td class="px-3 py-2">COH-2026-098</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">12.50%</td><td class="px-3 py-2">0.940</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr><td class="px-3 py-2">SES-T10-063</td><td class="px-3 py-2">TCH-063</td><td class="px-3 py-2">3</td><td class="px-3 py-2">COH-2026-063</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">10.50%</td><td class="px-3 py-2">0.840</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr><td class="px-3 py-2">SES-T10-028</td><td class="px-3 py-2">TCH-028</td><td class="px-3 py-2">3</td><td class="px-3 py-2">COH-2026-028</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">8.50%</td><td class="px-3 py-2">0.940</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr><td class="px-3 py-2">SES-T10-091</td><td class="px-3 py-2">TCH-091</td><td class="px-3 py-2">4</td><td class="px-3 py-2">COH-2026-091</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">5.50%</td><td class="px-3 py-2">0.800</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr><td class="px-3 py-2">SES-T10-056</td><td class="px-3 py-2">TCH-056</td><td class="px-3 py-2">3</td><td class="px-3 py-2">COH-2026-056</td><td class="px-3 py-2 font-bold text-amber-700">2 / 2</td><td class="px-3 py-2">3.50%</td><td class="px-3 py-2">0.900</td><td class="px-3 py-2 text-amber-800">QUOTA_CAP_2/2</td></tr>
+              <tr class="bg-rose-50/70"><td class="px-3 py-2">SES-T10-055</td><td class="px-3 py-2">TCH-055</td><td class="px-3 py-2">3</td><td class="px-3 py-2">COH-2026-055</td><td class="px-3 py-2">0 / 2</td><td class="px-3 py-2 font-bold text-rose-700">25.00%</td><td class="px-3 py-2 font-bold text-rose-700">0.635</td><td class="px-3 py-2 text-rose-800 font-bold">HIGH_DROPOFF(&gt;15%) + LOW_HEALTH(&lt;0.70)</td></tr>
+              <tr class="bg-rose-50/70"><td class="px-3 py-2">SES-T10-005</td><td class="px-3 py-2">TCH-005</td><td class="px-3 py-2">1</td><td class="px-3 py-2">COH-2026-005</td><td class="px-3 py-2">0 / 2</td><td class="px-3 py-2 font-bold text-rose-700">23.00%</td><td class="px-3 py-2 font-bold text-rose-700">0.695</td><td class="px-3 py-2 text-rose-800 font-bold">HIGH_DROPOFF(&gt;15%) + LOW_HEALTH(&lt;0.70)</td></tr>
+              <tr class="bg-rose-50/40"><td class="px-3 py-2">SES-T10-025</td><td class="px-3 py-2">TCH-025</td><td class="px-3 py-2">2</td><td class="px-3 py-2">COH-2026-025</td><td class="px-3 py-2">0 / 2</td><td class="px-3 py-2 font-bold text-rose-700">19.00%</td><td class="px-3 py-2">0.725</td><td class="px-3 py-2 text-rose-800 font-bold">HIGH_DROPOFF(&gt;15%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Drill 2 -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Drill 2 — Atomic <code>FOR UPDATE SKIP LOCKED</code> State Transition (<code>&ge;20h</code> &rarr; <code>processing</code>)</h3>
+        <p class="text-sm text-slate-600">
+          Executed inside a PostgreSQL 17 transaction (<code>BEGIN; WITH next_jobs ... FOR UPDATE SKIP LOCKED LIMIT 5 UPDATE job_queue ... RETURNING ...; COMMIT;</code> under standard <code>READ COMMITTED</code> isolation). Transitioned queue state cleanly from <strong>18 pending / 0 processing / 6 completed</strong> &rarr; <strong>13 pending / 5 processing / 6 completed</strong>.
+        </p>
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-5 font-mono text-xs overflow-x-auto leading-relaxed">
+<pre>=== BEFORE: completed=6 | pending=18 | processing=0 ===
+
+ job_id | teacher_id |  cohort_id   |      job_type      | hours_waiting | reminder_level |   status   |     locked_by     |    locked_at_ict
+--------+------------+--------------+--------------------+---------------+----------------+------------+-------------------+---------------------
+     18 | TCH-018    | COH-2026-018 | dc_grading         |         26.00 |              2 | processing | worker-bvh-sla-01 | 2026-12-02 21:43:23
+     17 | TCH-017    | COH-2026-017 | dc_grading         |         25.00 |              2 | processing | worker-bvh-sla-01 | 2026-12-02 21:43:23
+     16 | TCH-016    | COH-2026-016 | reschedule_confirm |         24.00 |              2 | processing | worker-bvh-sla-01 | 2026-12-02 21:43:23
+     15 | TCH-015    | COH-2026-015 | dc_grading         |         23.00 |              2 | processing | worker-bvh-sla-01 | 2026-12-02 21:43:23
+     14 | TCH-014    | COH-2026-014 | dc_grading         |         22.00 |              1 | processing | worker-bvh-sla-01 | 2026-12-02 21:43:23
+(5 rows) — UPDATE 5 — COMMIT
+
+=== AFTER:  completed=6 | pending=13 (-5) | processing=5 (+5) ===</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: DBRE Verification Ledger & Artifacts -->
+    <section id="verification" class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-6">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Section 5 &middot; DBRE Verification &amp; Artifact Suite</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Reproducible Artifacts &amp; Next Validation Gate</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <a href="docs/ielts-eos/01_init_schema.sql" class="flex items-start space-x-3 p-4 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/30 transition">
+          <i class="fas fa-database text-emerald-600 text-lg mt-0.5"></i>
+          <div>
+            <div class="font-bold text-slate-900">01_init_schema.sql</div>
+            <div class="text-slate-600 mt-0.5">Idempotent PostgreSQL 17 + <code>pgvector</code> schema (5 tables, partial queue index, HNSW index, 2&times; re-run tested).</div>
+          </div>
+        </a>
+        <a href="docs/ielts-eos/rollback.sql" class="flex items-start space-x-3 p-4 rounded-xl border border-slate-200 hover:border-rose-400 hover:bg-rose-50/30 transition">
+          <i class="fas fa-rotate-left text-rose-600 text-lg mt-0.5"></i>
+          <div>
+            <div class="font-bold text-slate-900">rollback.sql</div>
+            <div class="text-slate-600 mt-0.5">Single-transaction safe teardown (&lt;1s rollback verified before clean re-migration).</div>
+          </div>
+        </a>
+        <a href="docs/ielts-eos/04_huy_core_drills.sql" class="flex items-start space-x-3 p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 transition">
+          <i class="fas fa-code text-indigo-600 text-lg mt-0.5"></i>
+          <div>
+            <div class="font-bold text-slate-900">04_huy_core_drills.sql</div>
+            <div class="text-slate-600 mt-0.5">Executable SQL for Drill 1 (9 at-risk mid-course cohorts) &amp; Drill 2 (5 atomic <code>SKIP LOCKED</code> claims).</div>
+          </div>
+        </a>
+        <a href="docs/ielts-eos/verification_report.md" class="flex items-start space-x-3 p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 transition">
+          <i class="fas fa-clipboard-check text-blue-600 text-lg mt-0.5"></i>
+          <div>
+            <div class="font-bold text-slate-900">verification_report.md</div>
+            <div class="text-slate-600 mt-0.5">Raw captured PostgreSQL 17 terminal verification output (Queries A–D + Drill 1 + Drill 2).</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs text-slate-700 space-y-2">
+        <div class="font-bold text-slate-900">Next Validation Gate (Post-Outreach Phase 2):</div>
+        <ul class="list-disc list-inside space-y-1">
+          <li><strong>30-Min Pedagogical &amp; SLA Sync with Danielle:</strong> Confirm whether <code>&lt;24h</code> DC grading reminders trigger at 20h via Zalo/Email and verify <code>&le;2</code> reschedule approval routing per cohort vs. per learner.</li>
+          <li><strong>Production Vector Upgrade:</strong> Swap sandbox <code>vector(16)</code> &rarr; <code>vector(1536)</code> embeddings over real anonymized Writing/Speaking error logs under PDPL Decree 13 consent controls.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 py-8 mt-8 text-center text-xs">
+    <div class="max-w-5xl mx-auto px-6 space-y-2">
+      <p>Designed, Engineered &amp; Verified Live on PostgreSQL 17 by <strong class="text-white">Pham Quang Huy</strong> &middot; <a href="mailto:pqhuy.0127@gmail.com" class="text-emerald-400 hover:underline">pqhuy.0127@gmail.com</a></p>
+      <p><a href="index.html" class="hover:text-white transition">Portfolio Home</a> &middot; <a href="flagship_data_products_2026.html" class="hover:text-white transition">Flagship 2026 Trio</a> &middot; <a href="living_wiki_okf_case.html" class="hover:text-white transition">Living Wiki OKF Case Study</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Chart 1: Query A — Tier Band-Up % vs Mid-Course Blind Spot % (100% Real Sandbox Data)
+    new Chart(document.getElementById('tierChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Tier 1 (n=14)', 'Tier 2 (n=13)', 'Tier 3 (n=53)', 'Tier 4 · Danielle (n=20)'],
+        datasets: [
+          {
+            label: 'Avg Finished Band-Up %',
+            data: [48.0, 67.6, 80.4, 93.8],
+            backgroundColor: ['#94a3b8', '#60a5fa', '#6366f1', '#10b981'],
+            borderRadius: 6
+          },
+          {
+            label: 'Mid-Course Blind Spot % (In-Progress)',
+            data: [50.0, 46.2, 41.5, 40.0],
+            backgroundColor: 'rgba(244, 63, 94, 0.25)',
+            borderColor: '#e11d48',
+            borderWidth: 1.5,
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } } }
+      }
+    });
+
+    // Chart 2: Query B — Avg DC Grading Lag by Skill Domain (100% Real Sandbox Data)
+    new Chart(document.getElementById('lagChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Speaking', 'Reading', 'Grammar', 'Listening', 'Writing'],
+        datasets: [{
+          label: 'Avg Grading Lag (Hours)',
+          data: [16.40, 16.10, 15.52, 14.62, 13.48],
+          backgroundColor: ['#f43f5e', '#f59e0b', '#6366f1', '#3b82f6', '#10b981'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true, max: 24, title: { display: true, text: 'Hours (24h BVH SLA Limit)', font: { size: 11 } } } }
+      }
+    });
+  </script>
+</body>
+</html>
