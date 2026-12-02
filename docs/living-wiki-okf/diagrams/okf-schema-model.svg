@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1294 550" width="1294" height="550" role="img" aria-label="OKF Schema Isolation Data Model" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, Helvetica, Arial, sans-serif">
+<title>OKF Schema Isolation Data Model</title>
+<desc>HYPER-aligned Living Wiki OKF architecture across four chronological phases: multimodal voice/video capture (faster-whisper), schema-isolated OKF Markdown &amp; declarative .base views, read-only BI-on-BI health linting &amp; Git 3-2-1 backup, and offline incident retrieval paired with staging rehearsal and zero-lock-in open-source migration.</desc>
+<defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="rgba(140,149,159,.5)"/></pattern><marker id="mk-added" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f883d"/></marker><marker id="mko-added" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#1f883d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-modified" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#bf8700"/></marker><marker id="mko-modified" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#bf8700" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-removed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker><marker id="mko-removed" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="mk-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><marker id="mko-neutral" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M2,1 L10,5 L2,9" fill="none" stroke="#8c959f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="1294" height="550" rx="12" fill="#f4f5f7"/>
+<rect x="0" y="0" width="1294" height="550" rx="12" fill="url(#dots)"/>
+<g transform="translate(10,0)"><g><rect class="lanebox" x="16" y="86" width="404" height="448" rx="12" fill="rgba(255,255,255,.55)"/>
+<text class="lanelabel" x="32" y="110" font-size="10" font-weight="700" letter-spacing=".12em" fill="#59636e">OKF PLAINTEXT STORE · YAML + MARKDOWN</text>
+<rect class="lanebox" x="440" y="86" width="404" height="448" rx="12" fill="rgba(255,255,255,.55)"/>
+<text class="lanelabel" x="456" y="110" font-size="10" font-weight="700" letter-spacing=".12em" fill="#59636e">OBSIDIAN REGISTRY · JSON CONFIG</text>
+<rect class="lanebox" x="864" y="86" width="404" height="448" rx="12" fill="rgba(255,255,255,.55)"/>
+<text class="lanelabel" x="880" y="110" font-size="10" font-weight="700" letter-spacing=".12em" fill="#59636e">BI-ON-BI TELEMETRY · PYTHON LINTER</text></g>
+<g><path class="edge edge-added" d="M404,272 L421,272 C430.39,272 438,264.39 438,255 L438,110 C438,91.22 422.78,76 404,76 L40,76 C21.22,76 6,91.22 6,110 L6,425 C6,432.18 11.82,438 19,438 L32,438" marker-end="url(#mk-added)" fill="none" stroke="#1f883d" stroke-width="1.5" stroke-dasharray="2 4"/>
+<circle class="port" cx="404" cy="272" r="2.5" fill="#1f883d"/>
+<path class="edge edge-added" d="M880,232 L867,232 C859.82,232 854,226.18 854,219 L854,94 C854,75.22 838.78,60 820,60 L456,60 C437.22,60 422,75.22 422,94 L422,195 C422,204.39 429.61,212 439,212 L456,212" marker-end="url(#mk-added)" fill="none" stroke="#1f883d" stroke-width="1.5" stroke-dasharray="2 4"/>
+<circle class="port" cx="880" cy="232" r="2.5" fill="#1f883d"/></g>
+<g><g class="cardsh" filter="drop-shadow(0 1px 2px rgba(31,35,40,.14))"><rect class="card card-modified" x="32" y="134" width="372" height="174" rx="10" fill="#ffffff" stroke-width="1" stroke="#bf8700" stroke-opacity="0.5"/>
+<rect class="chip" x="46" y="152" width="26" height="26" rx="7" fill="#f1f3f5"/>
+<g><rect class="glyph-stroke" x="52" y="159" width="14" height="12" rx="2" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M52,163 h14" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M57,163 v8" stroke="#59636e" stroke-width="1.4" fill="none"/></g>
+<text class="ntitle" x="82" y="161" font-size="13" font-weight="600" fill="#1f2328">OKF Note Contract</text>
+<text class="nsub" x="82" y="179" font-size="9.5" fill="#59636e" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Notes/*.md · 5 columns</text>
+<path class="rule" d="M32,196 h372" stroke="#d1d9e0" stroke-width="1"/>
+<rect class="chip" x="46" y="205" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="58" y="215" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">PK</text>
+<text class="colname" x="78" y="216" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">slug</text>
+<text class="coltype" x="390" y="215.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">text</text>
+<rect class="chip" x="46" y="225" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="58" y="235" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">IX</text>
+<text class="colname" x="78" y="236" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">okf_type</text>
+<text class="coltype" x="390" y="235.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">text</text>
+<text class="colname" x="78" y="256" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">categories</text>
+<text class="coltype" x="390" y="255.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">text[]</text>
+<rect class="chip" x="46" y="265" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="58" y="275" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">FK</text>
+<text class="colname" x="78" y="276" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">topics</text>
+<text class="coltype" x="390" y="275.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">text[]</text>
+<text class="colname" x="78" y="296" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">last_reviewed</text>
+<text class="coltype" x="390" y="295.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">date</text>
+<g class="bdg bdg-neutral"><rect x="262.47" y="126" width="61.91" height="16" rx="8" fill="#f1f3f5" stroke="#d1d9e0" stroke-width="1"/><text x="293.43" y="137" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#59636e">+okf_type</text></g>
+<g class="bdg bdg-modified"><rect x="330.38" y="126" width="66.62" height="16" rx="8" fill="#fae17d" stroke="rgba(154,103,0,.55)" stroke-width="1"/><text x="363.69" y="137" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#7d4e00">CHANGED</text></g></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(31,35,40,.14))"><rect class="card card-added" x="32" y="360" width="372" height="154" rx="10" fill="#ffffff" stroke-width="1" stroke="#1f883d" stroke-opacity="0.55"/>
+<rect class="chip" x="46" y="378" width="26" height="26" rx="7" fill="#f1f3f5"/>
+<g><rect class="glyph-stroke" x="52" y="385" width="14" height="12" rx="2" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M52,389 h14" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M57,389 v8" stroke="#59636e" stroke-width="1.4" fill="none"/></g>
+<text class="ntitle" x="82" y="387" font-size="13" font-weight="600" fill="#1f2328">Evergreen Glossary Hub</text>
+<text class="nsub" x="82" y="405" font-size="9.5" fill="#59636e" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">Notes/&lt;Hub&gt;.md · 4 columns</text>
+<path class="rule" d="M32,422 h372" stroke="#d1d9e0" stroke-width="1"/>
+<rect class="chip" x="46" y="431" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="58" y="441" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">PK</text>
+<text class="colname" x="78" y="442" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">hub_slug</text>
+<text class="coltype" x="390" y="441.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">text</text>
+<text class="colname" x="78" y="462" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">okf_type</text>
+<text class="coltype" x="390" y="461.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">text</text>
+<text class="colname" x="78" y="482" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">backlinks_base</text>
+<text class="coltype" x="390" y="481.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">text</text>
+<text class="colname" x="78" y="502" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">dangling_resolved</text>
+<text class="coltype" x="390" y="501.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">int</text>
+<g class="bdg bdg-neutral"><rect x="263.73" y="352" width="86.72" height="16" rx="8" fill="#f1f3f5" stroke="#d1d9e0" stroke-width="1"/><text x="307.09" y="363" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#59636e">Top-5 Glossary</text></g>
+<g class="bdg bdg-added"><rect x="356.45" y="352" width="40.55" height="16" rx="8" fill="#b9f0c4" stroke="rgba(31,136,61,.55)" stroke-width="1"/><text x="376.73" y="363" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#116329">NEW</text></g></g>
+<g class="cardsh context" filter="drop-shadow(0 1px 2px rgba(31,35,40,.14))" opacity="0.82"><rect class="card" x="456" y="134" width="372" height="154" rx="10" fill="#ffffff" stroke-width="1" stroke="#d1d9e0"/>
+<rect class="chip" x="470" y="152" width="26" height="26" rx="7" fill="#f1f3f5"/>
+<g><rect class="glyph-stroke" x="476" y="159" width="14" height="12" rx="2" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M476,163 h14" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M481,163 v8" stroke="#59636e" stroke-width="1.4" fill="none"/></g>
+<text class="ntitle" x="506" y="161" font-size="13" font-weight="600" fill="#1f2328">Obsidian types.json</text>
+<text class="nsub" x="506" y="179" font-size="9.5" fill="#59636e" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">.obsidian/types.json · 4 columns</text>
+<path class="rule" d="M456,196 h372" stroke="#d1d9e0" stroke-width="1"/>
+<rect class="chip" x="470" y="205" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="482" y="215" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">PK</text>
+<text class="colname" x="502" y="216" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">type</text>
+<text class="coltype" x="814" y="215.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">multitext</text>
+<text class="colname" x="502" y="236" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">categories</text>
+<text class="coltype" x="814" y="235.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">multitext</text>
+<text class="colname" x="502" y="256" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">status</text>
+<text class="coltype" x="814" y="255.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">multitext</text>
+<text class="colname" x="502" y="276" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#1f2328">topics</text>
+<text class="coltype" x="814" y="275.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#59636e">multitext</text></g>
+<g class="cardsh" filter="drop-shadow(0 1px 2px rgba(31,35,40,.14))"><rect class="card card-added" x="880" y="134" width="372" height="194" rx="10" fill="#ffffff" stroke-width="1" stroke="#1f883d" stroke-opacity="0.55"/>
+<rect class="chip" x="894" y="152" width="26" height="26" rx="7" fill="#f1f3f5"/>
+<g><rect class="glyph-stroke" x="900" y="159" width="14" height="12" rx="2" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M900,163 h14" stroke="#59636e" stroke-width="1.4" fill="none"/>
+<path class="glyph-stroke" d="M905,163 v8" stroke="#59636e" stroke-width="1.4" fill="none"/></g>
+<text class="ntitle" x="930" y="161" font-size="13" font-weight="600" fill="#1f2328">Health Lint Snapshot</text>
+<text class="nsub" x="930" y="179" font-size="9.5" fill="#59636e" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace">health_report.md · 6 columns</text>
+<path class="rule" d="M880,196 h372" stroke="#d1d9e0" stroke-width="1"/>
+<rect class="chip" x="894" y="205" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="906" y="215" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">PK</text>
+<text class="colname" x="926" y="216" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">scanned_at</text>
+<text class="coltype" x="1238" y="215.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">timestamp</text>
+<rect class="chip" x="894" y="225" width="24" height="14" rx="7" fill="#f1f3f5"/><text class="keytext" x="906" y="235" text-anchor="middle" font-size="8" font-weight="700" letter-spacing=".06em" fill="#59636e">FK</text>
+<text class="colname" x="926" y="236" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">declared_type_mode</text>
+<text class="coltype" x="1238" y="235.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">text</text>
+<text class="colname" x="926" y="256" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">empty_stubs</text>
+<text class="coltype" x="1238" y="255.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">int</text>
+<text class="colname" x="926" y="276" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">content_orphans</text>
+<text class="coltype" x="1238" y="275.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">int</text>
+<text class="colname" x="926" y="296" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">schema_collisions</text>
+<text class="coltype" x="1238" y="295.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">int</text>
+<text class="colname" x="926" y="316" font-size="11" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">dangling_total</text>
+<text class="coltype" x="1238" y="315.5" text-anchor="end" font-size="9.5" font-family="ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, monospace" fill="#116329">int</text>
+<g class="bdg bdg-added"><rect x="1204.45" y="126" width="40.55" height="16" rx="8" fill="#b9f0c4" stroke="rgba(31,136,61,.55)" stroke-width="1"/><text x="1224.73" y="137" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing=".06em" fill="#116329">NEW</text></g></g></g>
+<g><g><rect class="lpill" x="137.33" y="68.5" width="169.34" height="15" rx="7.5" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/><text class="ltext ltext-added" x="222" y="79.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#116329">resolves wikilinks to canonical hub</text></g>
+<g><rect class="lpill" x="535.98" y="52.5" width="204.05" height="15" rx="7.5" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/><text class="ltext ltext-added" x="638" y="63.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#116329">validates read-only against multitext mode</text></g></g></g>
+</svg>
