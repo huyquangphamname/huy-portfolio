@@ -1078,12 +1078,11 @@
       background: linear-gradient(135deg, #081034 0%, #102578 58%, #1644FF 100%);
       color: #FFFFFF;
       border-radius: 32px;
-      padding: 46px 48px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
+      padding: 44px 46px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: start;
+      gap: 36px;
     }
 
     .contact-banner h2 {
@@ -1113,6 +1112,77 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
+      margin-top: 22px;
+    }
+
+    .inquiry-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .inquiry-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .inquiry-note {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin: 0 0 14px !important;
+      line-height: 1.45;
+    }
+
+    .inquiry-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .inquiry-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(8, 16, 52, 0.35);
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .inquiry-input::placeholder {
+      color: #CBD5E1;
+    }
+
+    .inquiry-input:focus {
+      border-color: #FDE68A;
+      background: rgba(8, 16, 52, 0.55);
+    }
+
+    .inquiry-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .inquiry-buttons .btn {
+      padding: 11px 18px;
+      font-size: 13.5px;
+      flex: 1 1 auto;
+    }
+
+    .inquiry-status {
+      font-size: 12px;
+      color: #FDE68A;
+      min-height: 16px;
+      margin: 2px 0 0 !important;
     }
 
     .btn-white {
@@ -1329,8 +1399,10 @@
       }
 
       .contact-banner {
+        grid-template-columns: 1fr;
         padding: 30px 22px;
         border-radius: 24px;
+        gap: 24px;
       }
 
       .btn {
@@ -1437,19 +1509,16 @@
         <p class="cv-role-line">IT Business Analyst | Product Owner &amp; IT Solution Delivery</p>
         <div class="cv-contact-line">
           <span>Ho Chi Minh City</span>
-          <a href="tel:+84385884754">+84 385-884-754</a>
           <a href="mailto:pqhuy.0127@gmail.com">pqhuy.0127@gmail.com</a>
+          <a href="#contact">Phone shared upon inquiry &rarr;</a>
         </div>
 
         <div class="cv-cta-row">
           <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
             Download CV (PDF) &darr;
           </a>
-          <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.docx" download class="btn btn-outline">
-            ATS Word (.docx)
-          </a>
-          <a href="https://drive.google.com/file/d/19RsbOmqqMp4Vf1Km--bCaN2Alc1h_l6A/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-cobalt">
-            Google Drive PDF
+          <a href="#contact" class="btn btn-cobalt">
+            Request Phone / Contact
           </a>
           <button type="button" class="btn btn-outline" id="copyLinkBtn">
             Copy Public Link
@@ -1797,12 +1866,27 @@
     <div class="contact-banner">
       <div>
         <h2>Ready to bridge business strategy &amp; <em>IT solution delivery.</em></h2>
-        <p>Available for IT Business Analyst, Product BA, Associate Product Owner, and IT Solution Analyst interviews in Ho Chi Minh City or remote.</p>
+        <p>Available for IT Business Analyst, Product BA, Associate Product Owner, and IT Solution Analyst interviews in Ho Chi Minh City or remote. Phone number and ATS Word copy are shared directly after you leave your contact.</p>
+        <div class="contact-actions">
+          <a href="mailto:pqhuy.0127@gmail.com" class="btn btn-white">Email Huy</a>
+          <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download PDF CV</a>
+          <a href="https://github.com/huyquangphamname" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+        </div>
       </div>
-      <div class="contact-actions">
-        <a href="mailto:pqhuy.0127@gmail.com" class="btn btn-white">Email Huy</a>
-        <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download PDF CV</a>
-        <a href="https://github.com/huyquangphamname" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+
+      <div class="inquiry-card">
+        <h3>Request Phone Number / Connect</h3>
+        <p class="inquiry-note">Leave your email or phone below to open a pre-filled email to Huy (or copy the note directly) so he can reply with his phone number and full CV pack.</p>
+        <form class="inquiry-form" id="contactRequestForm">
+          <input type="text" class="inquiry-input" id="reqName" placeholder="Your Name &amp; Company" required>
+          <input type="text" class="inquiry-input" id="reqContact" placeholder="Your Email or Phone Number" required>
+          <input type="text" class="inquiry-input" id="reqRole" placeholder="Role / Opportunity (optional)">
+          <div class="inquiry-buttons">
+            <button type="submit" class="btn btn-white">Send via Email</button>
+            <button type="button" class="btn btn-ghost" id="copyInquiryBtn">Copy Message</button>
+          </div>
+          <p class="inquiry-status" id="inquiryStatus" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -1830,6 +1914,49 @@
           setTimeout(() => { copyBtn.textContent = "Copy Public Link"; }, 2200);
         } catch {
           window.prompt("Copy public portfolio link:", shareUrl);
+        }
+      });
+    }
+
+    // 1b. Privacy-first Contact / Phone Request composer (opens mailto or copies text; zero third-party storage)
+    const reqForm = document.getElementById("contactRequestForm");
+    const copyInquiryBtn = document.getElementById("copyInquiryBtn");
+    const inquiryStatus = document.getElementById("inquiryStatus");
+    function buildInquiryPayload() {
+      const name = (document.getElementById("reqName")?.value || "").trim();
+      const contact = (document.getElementById("reqContact")?.value || "").trim();
+      const role = (document.getElementById("reqRole")?.value || "").trim();
+      const subject = `Interview / Contact Request from ${name || "Recruiter"}`;
+      const lines = [
+        "Hi Huy,",
+        "",
+        `Name / Company: ${name || "(please fill in)"}`,
+        `My Email / Phone: ${contact || "(please fill in)"}`,
+      ];
+      if (role) lines.push(`Role / Opportunity: ${role}`);
+      lines.push("", "Please share your phone number and full CV copy when convenient.", "", "Best regards,");
+      return { name, contact, subject, body: lines.join("\n") };
+    }
+    if (reqForm) {
+      reqForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const { subject, body } = buildInquiryPayload();
+        window.location.href = `mailto:pqhuy.0127@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (inquiryStatus) inquiryStatus.textContent = "Opening your email app with your contact details pre-filled.";
+      });
+    }
+    if (copyInquiryBtn) {
+      copyInquiryBtn.addEventListener("click", async () => {
+        const { name, contact, body } = buildInquiryPayload();
+        if (!name && !contact) {
+          if (inquiryStatus) inquiryStatus.textContent = "Enter your name and email/phone first.";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(body);
+          if (inquiryStatus) inquiryStatus.textContent = "Message copied. Send it to pqhuy.0127@gmail.com anytime.";
+        } catch {
+          window.prompt("Copy message to email pqhuy.0127@gmail.com:", body);
         }
       });
     }
