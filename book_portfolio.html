@@ -309,60 +309,43 @@
       border: 1px solid #CBD5E1;
     }
 
-    /* Editorial Book-Cover Art Window inside the Pass */
+    /* Editorial Portrait Window inside the Pass */
     .pass-cover-art {
       position: relative;
       border-radius: 14px;
-      aspect-ratio: 1 / 0.94;
-      background:
-        radial-gradient(circle at 82% 18%, rgba(242, 75, 5, 0.34) 0%, transparent 45%),
-        radial-gradient(circle at 18% 85%, rgba(22, 68, 255, 0.55) 0%, transparent 55%),
-        linear-gradient(145deg, #081034 0%, #102578 56%, #1644FF 100%);
+      aspect-ratio: 1 / 1;
+      background: #0F172A;
       overflow: hidden;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #FFFFFF;
     }
 
-    .pass-cover-art::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
-      opacity: 0.55;
+    .pass-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
       pointer-events: none;
-    }
-
-    .pass-cover-art::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
-      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .pass-edition {
-      position: relative;
+      position: absolute;
+      top: 10px;
+      left: 10px;
       z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       color: var(--ink);
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      box-shadow: 0 4px 12px rgba(8, 16, 52, 0.2);
+      box-shadow: 0 4px 12px rgba(8, 16, 52, 0.22);
     }
 
     .pass-edition .dot {
@@ -370,51 +353,6 @@
       height: 6px;
       border-radius: 50%;
       background: var(--orange);
-    }
-
-    .pass-monogram-block {
-      position: relative;
-      z-index: 2;
-      margin: auto 0;
-      text-align: center;
-    }
-
-    .pass-monogram {
-      font-size: 68px;
-      font-weight: 800;
-      line-height: 0.9;
-      letter-spacing: -0.06em;
-      color: #FFFFFF;
-    }
-
-    .pass-monogram em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 600;
-      color: #93C5FD;
-      margin-left: 2px;
-    }
-
-    .pass-cover-sub {
-      margin-top: 6px;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .pass-cover-footer {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.82);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      padding-top: 8px;
     }
 
     .pass-body {
@@ -1267,6 +1205,9 @@
 
     /* ================= PHONE RESPONSIVENESS (<= 720px) ================= */
     @media (max-width: 720px) {
+      #home, #cv, #cases, #contact {
+        scroll-margin-top: 116px;
+      }
       .nav-inner {
         flex-direction: column;
         align-items: flex-start;
@@ -1457,17 +1398,10 @@
           </div>
 
           <div class="pass-cover-art">
+            <img src="assets/images/huy-portrait.jpg" alt="Pham Quang Huy portrait" class="pass-photo" draggable="false">
             <div class="pass-edition">
               <span class="dot"></span>
               <span>Huy Pham &middot; 2026</span>
-            </div>
-            <div class="pass-monogram-block">
-              <div class="pass-monogram">Q<em>H</em></div>
-              <div class="pass-cover-sub">Editorial Portfolio &amp; CV</div>
-            </div>
-            <div class="pass-cover-footer">
-              <span>BA &rarr; PO &middot; IT Solution</span>
-              <span>VOL. 2026</span>
             </div>
           </div>
 
