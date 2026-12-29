@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pham Quang Huy — IT Business Analyst | Book-Cover Portfolio &amp; CV</title>
+  <meta name="description" content="Interactive editorial book-cover portfolio and career advisor CV pack for Pham Quang Huy — IT Business Analyst, Product Owner &amp; IT Solution Delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --mist: #F6F8FC;
+      --ink: #081034;
+      --cobalt: #1644FF;
+      --cobalt-soft: #EEF2FF;
+      --orange: #F24B05;
+      --orange-soft: #FFF1EB;
+      --amber: #F5A623;
+      --amber-soft: #FFF7E6;
+      --ice: #DFF0FA;
+      --slate: #475569;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --shadow-card: 0 24px 60px -15px rgba(8, 16, 52, 0.16), 0 8px 20px -8px rgba(8, 16, 52, 0.08);
+      --shadow-book: 0 18px 36px -14px rgba(8, 16, 52, 0.14);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--paper);
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Subtle orange cursor trail on desktop fine pointer */
+    .cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--orange);
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease;
+    }
+
+    /* Shared Top Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: var(--cobalt);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange) 0%, #FF6B2B 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 14px -4px rgba(242, 75, 5, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--mist);
+      color: var(--cobalt);
+    }
+
+    .nav-link.active {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .nav-link.outline {
+      border: 1px solid var(--line);
+      color: var(--slate);
+    }
+
+    .nav-link.outline:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+    }
+
+    /* ================= SECTION 1: EDITORIAL BOOK COVER HERO ================= */
+    #home, #cv, #cases, #contact {
+      scroll-margin-top: 72px;
+    }
+
+    .cover-section {
+      position: relative;
+      min-height: clamp(660px, calc(100svh - 63px), 860px);
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: clip;
+    }
+
+    .cover-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      position: relative;
+      z-index: 6;
+      padding-top: 26px;
+    }
+
+    .cover-tagline {
+      max-width: 310px;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--cobalt);
+      letter-spacing: -0.02em;
+    }
+
+    .cover-tagline em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.18em;
+      letter-spacing: 0;
+      display: inline;
+    }
+
+    .cover-aside {
+      text-align: right;
+      max-width: 280px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--orange);
+    }
+
+    .cover-aside span {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    /* Interactive Lanyard Stage */
+    .lanyard-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 400px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      margin-top: -54px;
+      padding-top: 76px;
+      pointer-events: none;
+    }
+
+    .lanyard-svg {
+      position: absolute;
+      top: -120px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 160px);
+      pointer-events: none;
+      overflow: visible;
+      z-index: 2;
+    }
+
+    .pass-card-wrap {
+      position: relative;
+      z-index: 5;
+      width: 292px;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      pointer-events: auto;
+      transform-origin: 50% -70px;
+      will-change: transform;
+    }
+
+    .pass-card-wrap:active {
+      cursor: grabbing;
+    }
+
+    .pass-clasp {
+      width: 30px;
+      height: 22px;
+      border: 3px solid #CBD5E1;
+      border-radius: 9px;
+      margin: 0 auto -9px;
+      position: relative;
+      z-index: 4;
+      background: linear-gradient(180deg, #F8FAFC, #E2E8F0);
+      box-shadow: 0 3px 8px rgba(8, 16, 52, 0.12);
+    }
+
+    .pass-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 16px 14px 18px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .pass-slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
+      padding: 0 4px;
+    }
+
+    .pass-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .pass-slot {
+      width: 44px;
+      height: 7px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+    }
+
+    /* Editorial Book-Cover Art Window inside the Pass */
+    .pass-cover-art {
+      position: relative;
+      border-radius: 14px;
+      aspect-ratio: 1 / 0.94;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(242, 75, 5, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 18% 85%, rgba(22, 68, 255, 0.55) 0%, transparent 55%),
+        linear-gradient(145deg, #081034 0%, #102578 56%, #1644FF 100%);
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+    }
+
+    .pass-cover-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .pass-cover-art::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .pass-edition {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 12px rgba(8, 16, 52, 0.2);
+    }
+
+    .pass-edition .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .pass-monogram-block {
+      position: relative;
+      z-index: 2;
+      margin: auto 0;
+      text-align: center;
+    }
+
+    .pass-monogram {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      color: #FFFFFF;
+    }
+
+    .pass-monogram em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-left: 2px;
+    }
+
+    .pass-cover-sub {
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .pass-cover-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 8px;
+    }
+
+    .pass-body {
+      padding: 14px 4px 2px;
+    }
+
+    .pass-name {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .pass-name em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--cobalt);
+      font-size: 1.15em;
+    }
+
+    .pass-role {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .pass-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .chip-orange { background: var(--orange); }
+    .chip-cobalt { background: var(--cobalt); }
+    .chip-amber { background: var(--amber); color: var(--ink); }
+
+    /* Bottom Display Wordmark + Hint */
+    .cover-bottom {
+      position: relative;
+      width: 100%;
+      margin-top: -92px;
+      z-index: 3;
+    }
+
+    .drag-hint {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--slate);
+      margin-bottom: -10px;
+      position: relative;
+      z-index: 6;
+    }
+
+    .wordmark-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.14em;
+      font-size: clamp(64px, 15.5vw, 214px);
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      user-select: none;
+      padding-bottom: 16px;
+      white-space: nowrap;
+    }
+
+    .wordmark-sans {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .wordmark-serif {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--cobalt);
+      letter-spacing: -0.02em;
+    }
+
+    /* ================= SHARED SECTION SHELL ================= */
+    .page-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 84px 28px;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--line);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .editorial-h1 {
+      font-size: clamp(42px, 6.2vw, 76px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .editorial-h1 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--cobalt);
+      font-size: 1.12em;
+      letter-spacing: -0.01em;
+    }
+
+    .period-sq {
+      display: inline-block;
+      width: 0.16em;
+      height: 0.16em;
+      background: var(--orange);
+      margin-left: 4px;
+      vertical-align: baseline;
+    }
+
+    .editorial-h2 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+
+    .editorial-h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--cobalt);
+      font-size: 1.12em;
+    }
+
+    /* ================= SECTION 2: CV & CAREER ADVISOR PACK ================= */
+    .cv-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 52px;
+    }
+
+    .cv-role-line {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 800;
+      color: var(--cobalt);
+      margin-top: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .cv-contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .cv-contact-line a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: var(--ink);
+    }
+
+    .cv-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, color 0.16s ease;
+      font-family: var(--sans);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(8, 16, 52, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt);
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    .btn-cobalt:hover {
+      background: var(--ink);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--mist);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    /* Compact Book Spine Fact Card beside CV Header */
+    .cv-side-card {
+      background: linear-gradient(155deg, #081034 0%, #1644FF 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-book);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cv-side-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .cv-side-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .side-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #BFDBFE;
+      margin-bottom: 10px;
+    }
+
+    .side-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .side-list li {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 9px;
+    }
+
+    .side-list strong {
+      display: block;
+      font-size: 12px;
+      color: #FDE68A;
+      margin-bottom: 2px;
+    }
+
+    /* About Split Row */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+
+    .about-label {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .about-label em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--cobalt);
+      font-size: 1.15em;
+    }
+
+    .about-body {
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .about-body .accent-italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.12em;
+      color: var(--orange);
+    }
+
+    /* 4 Color-Blocked Metric Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 72px;
+    }
+
+    .kpi-card {
+      border-radius: 26px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 172px;
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .kpi-cobalt { background: var(--cobalt); color: #FFFFFF; }
+    .kpi-orange { background: var(--orange); color: #FFFFFF; }
+    .kpi-amber { background: var(--amber); color: var(--ink); }
+    .kpi-ice { background: var(--ice); color: var(--ink); }
+
+    .kpi-num {
+      font-size: clamp(36px, 4.2vw, 48px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .kpi-desc {
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-weight: 500;
+      opacity: 0.94;
+    }
+
+    /* Experience Timeline */
+    .exp-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 64px;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exp-date {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .exp-loc-pill {
+      display: inline-block;
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .exp-role {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 15px;
+      line-height: 1.58;
+      color: #1E293B;
+    }
+
+    .exp-bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* Competencies Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 64px;
+    }
+
+    .skill-box {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .skill-box h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ================= SECTION 3: BOOK-COVER CASE STUDIES SHELF ================= */
+    .shelf-wrap {
+      background: var(--mist);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .shelf-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .shelf-sub {
+      max-width: 520px;
+      font-size: 15.5px;
+      color: var(--slate);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .book-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 10px 22px 22px 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-book);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      padding-left: 16px;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px) rotate(-0.4deg);
+      box-shadow: 0 28px 50px -18px rgba(8, 16, 52, 0.22);
+    }
+
+    /* Physical Book Spine Accent */
+    .book-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 16px;
+      box-shadow: inset -3px 0 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .spine-cobalt { background: linear-gradient(180deg, #1644FF, #0A2599); }
+    .spine-orange { background: linear-gradient(180deg, #F24B05, #B53400); }
+    .spine-ink { background: linear-gradient(180deg, #081034, #1E293B); }
+    .spine-amber { background: linear-gradient(180deg, #F5A623, #C97F06); }
+    .spine-teal { background: linear-gradient(180deg, #0F766E, #115E59); }
+
+    .book-inner {
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 14px;
+    }
+
+    .book-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .evidence-badge {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+    }
+
+    .evidence-badge.orange { background: var(--orange-soft); color: var(--orange); }
+    .evidence-badge.amber { background: var(--amber-soft); color: #9A6000; }
+
+    .book-title {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .book-subtitle {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--cobalt);
+      margin-top: 2px;
+    }
+
+    .book-desc {
+      font-size: 14px;
+      line-height: 1.56;
+      color: var(--slate);
+      flex-grow: 1;
+    }
+
+    .book-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .book-card:hover .book-footer span:last-child {
+      transform: translateX(4px);
+    }
+
+    .book-footer span:last-child {
+      transition: transform 0.2s ease;
+    }
+
+    /* Quick Deep-Dive Links Bar */
+    .deep-dive-bar {
+      margin-top: 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .deep-dive-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mini-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--mist);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: all 0.16s ease;
+    }
+
+    .mini-pill:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
+    /* Education & Credentials */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .edu-card {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .edu-year {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .edu-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .edu-card p {
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .cert-bar {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+
+    .cert-bar strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* Closing Contact CTA Banner */
+    .contact-banner {
+      background: linear-gradient(135deg, #081034 0%, #102578 58%, #1644FF 100%);
+      color: #FFFFFF;
+      border-radius: 32px;
+      padding: 46px 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .contact-banner h2 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 540px;
+    }
+
+    .contact-banner h2 em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      color: #FDE68A;
+      font-size: 1.12em;
+    }
+
+    .contact-banner p {
+      margin-top: 10px;
+      color: #CBD5E1;
+      font-size: 15px;
+      max-width: 500px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+
+    .btn-white:hover {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 28px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--cobalt);
+    }
+
+    /* ================= TABLET RESPONSIVENESS (<= 1024px) ================= */
+    @media (max-width: 1024px) {
+      .nav-inner {
+        padding: 12px 20px;
+        gap: 10px;
+      }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-link {
+        font-size: 13px;
+        padding: 7px 11px;
+      }
+      .cover-section {
+        min-height: auto;
+        padding-bottom: 24px;
+      }
+      .cover-bottom {
+        margin-top: -36px;
+      }
+      .wordmark-row {
+        font-size: clamp(62px, 14.5vw, 136px);
+      }
+      .cv-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .skills-grid,
+      .books-grid,
+      .edu-grid,
+      .cert-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .about-grid,
+      .exp-item {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 24px;
+      }
+      .pass-card-wrap {
+        width: 274px;
+      }
+    }
+
+    /* ================= PHONE RESPONSIVENESS (<= 720px) ================= */
+    @media (max-width: 720px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 18px 8px;
+      }
+
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: calc(100% + 36px);
+        margin: 0 -18px;
+        padding: 0 18px 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-link {
+        flex: none;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 14px;
+      }
+
+      .cover-section {
+        min-height: auto;
+        padding: 0 18px 18px;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .cover-meta-row {
+        order: 2;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 0;
+        width: 100%;
+      }
+
+      .cover-tagline {
+        max-width: 100%;
+        width: 100%;
+        font-size: 19px;
+      }
+
+      .cover-aside {
+        text-align: left;
+        max-width: 100%;
+        width: 100%;
+        font-size: 14px;
+      }
+
+      .lanyard-stage {
+        order: 1;
+        min-height: 365px;
+        margin-top: 0;
+        padding-top: 46px;
+      }
+
+      .pass-card-wrap {
+        width: 262px;
+      }
+
+      .pass-monogram {
+        font-size: 56px;
+      }
+
+      .cover-bottom {
+        order: 3;
+        margin-top: 0;
+        width: 100%;
+      }
+
+      .drag-hint {
+        margin-bottom: 6px;
+        font-size: 15px;
+      }
+
+      .wordmark-row {
+        font-size: clamp(40px, 13.5vw, 72px);
+        justify-content: center;
+        width: 100%;
+        padding-bottom: 8px;
+      }
+
+      .page-section {
+        padding: 52px 18px;
+      }
+
+      .about-grid,
+      .exp-item,
+      .skills-grid,
+      .books-grid,
+      .edu-grid,
+      .cert-bar {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 48px;
+      }
+
+      .kpi-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+        min-height: 148px;
+      }
+
+      .kpi-desc {
+        font-size: 12.5px;
+      }
+
+      .contact-banner {
+        padding: 30px 22px;
+        border-radius: 24px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .cv-cta-row .btn,
+      .contact-actions .btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cursor-dot { display: none !important; }
+      .book-card:hover, .kpi-card:hover, .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">QH</span>
+        <span>Quang Huy</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="nav-link">Cover</a>
+        <a href="#cv" class="nav-link active">CV &amp; Pack</a>
+        <a href="#cases" class="nav-link">Case Studies</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="flagship_data_products_2026.html" class="nav-link outline">Flagship 2026</a>
+        <a href="index.html" class="nav-link outline">Classic Index</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: EDITORIAL BOOK COVER -->
+  <header id="home" class="cover-section">
+    <div class="cover-meta-row">
+      <p class="cover-tagline">
+        IT Business Analyst, <em>turning business complexity into clear IT solutions.</em>
+      </p>
+      <div class="cover-aside">
+        1.5+ years across 232 stores
+        <span>MBA (NTUST) &middot; MindX IT BA &middot; HCMC</span>
+      </div>
+    </div>
+
+    <div class="lanyard-stage" id="lanyardStage">
+      <svg class="lanyard-svg" id="lanyardSvg" aria-hidden="true">
+        <path id="strapLeft" fill="none" stroke="#F24B05" stroke-width="13" stroke-linecap="round" />
+        <path id="strapRight" fill="none" stroke="#D93D00" stroke-width="13" stroke-linecap="round" />
+      </svg>
+
+      <div class="pass-card-wrap" id="passCard" role="region" aria-label="Interactive Book-Cover Identity Pass">
+        <div class="pass-clasp" aria-hidden="true"></div>
+        <div class="pass-card">
+          <div class="pass-slot-row" aria-hidden="true">
+            <span class="pass-hole"></span>
+            <span class="pass-slot"></span>
+            <span class="pass-hole"></span>
+          </div>
+
+          <div class="pass-cover-art">
+            <div class="pass-edition">
+              <span class="dot"></span>
+              <span>Huy Pham &middot; 2026</span>
+            </div>
+            <div class="pass-monogram-block">
+              <div class="pass-monogram">Q<em>H</em></div>
+              <div class="pass-cover-sub">Editorial Portfolio &amp; CV</div>
+            </div>
+            <div class="pass-cover-footer">
+              <span>BA &rarr; PO &middot; IT Solution</span>
+              <span>VOL. 2026</span>
+            </div>
+          </div>
+
+          <div class="pass-body">
+            <div class="pass-name">Quang <em>Huy</em></div>
+            <div class="pass-role">IT Business Analyst &middot; PO &amp; IT Solution</div>
+            <div class="pass-pills">
+              <span class="chip chip-orange">IT BA</span>
+              <span class="chip chip-cobalt">Product Owner</span>
+              <span class="chip chip-amber">IT Solution</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <p class="drag-hint">Drag or tap the pass to swing it.</p>
+      <div class="wordmark-row" aria-hidden="true">
+        <span class="wordmark-sans">Quang</span>
+        <span class="wordmark-serif">Huy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 2: INTERACTIVE CV & CAREER ADVISOR PACK -->
+  <main id="cv" class="page-section section-divider">
+    <div class="eyebrow-pill">CV &middot; Career Advisor Profile Pack</div>
+
+    <div class="cv-hero-grid">
+      <div>
+        <h1 class="editorial-h1">Pham Quang <em>Huy</em><span class="period-sq" aria-hidden="true"></span></h1>
+        <p class="cv-role-line">IT Business Analyst | Product Owner &amp; IT Solution Delivery</p>
+        <div class="cv-contact-line">
+          <span>Ho Chi Minh City</span>
+          <a href="tel:+84385884754">+84 385-884-754</a>
+          <a href="mailto:pqhuy.0127@gmail.com">pqhuy.0127@gmail.com</a>
+        </div>
+
+        <div class="cv-cta-row">
+          <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">
+            Download CV (PDF) &darr;
+          </a>
+          <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.docx" download class="btn btn-outline">
+            ATS Word (.docx)
+          </a>
+          <a href="https://drive.google.com/file/d/19RsbOmqqMp4Vf1Km--bCaN2Alc1h_l6A/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-cobalt">
+            Google Drive PDF
+          </a>
+          <button type="button" class="btn btn-outline" id="copyLinkBtn">
+            Copy Public Link
+          </button>
+        </div>
+      </div>
+
+      <aside class="cv-side-card" aria-label="Target Roles Snapshot">
+        <div class="side-kicker">Advisor Quick Brief</div>
+        <ul class="side-list">
+          <li>
+            <strong>Target Roles</strong>
+            IT Business Analyst, Product BA, Associate Product Owner, IT Solution Analyst
+          </li>
+          <li>
+            <strong>Target Industries</strong>
+            Technology, Fintech/Banking, Retail/Logistics, EdTech
+          </li>
+          <li>
+            <strong>Credentials</strong>
+            MBA (NTUST, QS #392) &middot; B.Eng (VNU-IU) &middot; MindX IT BA (PNL-BAX16) &middot; TOEIC 775
+          </li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- About Me -->
+    <section class="about-grid" aria-label="Professional Summary">
+      <h2 class="about-label">About <em>Me</em></h2>
+      <p class="about-body">
+        IT Business Analyst with <span class="accent-italic">1.5+ years</span> of cross-functional delivery experience bridging business operations, finance, product, and engineering across <strong>232 stores</strong> at Seedcom Food and manufacturing workflows at Nam Thuan. Backed by an English-taught MBA in Industrial Management (NTUST, QS #392), a B.Eng in Industrial Systems Engineering (VNU-IU), and MindX IT Business Analyst training (PNL-BAX16). Experienced across the end-to-end IT Solution and Product delivery lifecycle: stakeholder elicitation, backlog prioritization, BRD/FRS/FDD specifications, As-Is/To-Be BPMN 2.0, BDD user stories, system data contracts (BigQuery, PostgreSQL 17), and SIT/UAT validation.
+      </p>
+    </section>
+
+    <!-- 4 Bold Color-Blocked KPIs -->
+    <section class="kpi-grid" aria-label="Key Delivery Metrics">
+      <div class="kpi-card kpi-cobalt">
+        <div class="kpi-num">152</div>
+        <div class="kpi-desc">Tracked cross-functional Jira requests delivered in 6 months (273.7 hours; 86.67% on-time in Aug 2026)</div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-num">232</div>
+        <div class="kpi-desc">Stores supported across monthly performance analytics, P&amp;L automation &amp; multi-channel order reconciliation</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-num">~80%</div>
+        <div class="kpi-desc">Manual monthly P&amp;L effort reduced via parameterized BigQuery transforms &amp; Power BI across 4 channels</div>
+      </div>
+      <div class="kpi-card kpi-ice">
+        <div class="kpi-num">42.8%</div>
+        <div class="kpi-desc">Mid-course blind spot (59/138) diagnosed on anonymized EdTech cohort (IELTS EOS, PDPL Decree 13)</div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section aria-label="Professional Experience">
+      <h2 class="editorial-h2">Work <em>Experience</em></h2>
+      <div class="exp-list">
+        <article class="exp-item">
+          <div>
+            <div class="exp-date">2025 - 2026</div>
+            <div class="exp-org">Seedcom Food (Coretech Team)</div>
+            <span class="exp-loc-pill">Ho Chi Minh City</span>
+          </div>
+          <div>
+            <h3 class="exp-role">Data Analyst (BI &amp; Finance Analytics)</h3>
+            <ul class="exp-bullets">
+              <li><strong>Agile Backlog Delivery &amp; Stakeholder Elicitation (Jira):</strong> Partnered with Operations, Finance, Marketing, Growth, and Product teams to clarify unwritten business needs, define metric contracts, and complete <strong>152 tracked data requests</strong> (<strong>273.7 logged hours</strong>) in 6 months (72 Ops/Fulfillment, 31 Finance/PnL/Grab, 28 Marketing segmentation, 24 Growth, 19 Paid Media), achieving <strong>86.67% on-time delivery</strong> in Aug 2026 (~86% average).</li>
+              <li><strong>Multi-System Financial Reconciliation (Kafka &rarr; BigQuery &rarr; Superset):</strong> Reconciled <strong>Grab, OMS, KDB (online/platform/offline), and store-assisted KPOS</strong> order streams using 1 canonical order key, 8 standardized financial fields, automated 4-category exception flags (MISSING_SOURCE, STATUS, AMOUNT, STORE), and T+1/T+7 drill-downs; resolved a Grab COGS base-unit PnL discrepancy.</li>
+              <li><strong>Automated Monthly P&amp;L &amp; BigQuery/Superset Engineering:</strong> Built a single parameterized BigQuery transform and Power BI dashboard automating monthly P&amp;L reporting across 4 channels and 6 product categories, reducing manual reporting effort by <strong>~80%</strong>; converted legacy jobs to incremental partition reads/writes in Airflow and modular Superset Jinja virtual_table CTEs.</li>
+              <li><strong>Pre-Release QA (SIT/UAT) &amp; Self-Service Flow Analytics:</strong> Executed tracking, event-flow, and order-count validation ahead of KPOS rollout (peaking at <strong>3,045 orders/day</strong> on 27/07/2026; Aug avg 852/day) and resolved shared-deal and duplicate-voucher defects; tracked Customer Service self-service order adjustments scaling from <strong>11.8K (Dec 2025) to 25.4K/month (Oct 2026)</strong>.</li>
+              <li><strong>Store Operations, Segmentation &amp; Growth KPIs:</strong> Delivered monthly bonus/performance analytics across <strong>232 stores</strong>, built <strong>27 customer segments</strong> (<strong>821,434 hashed phones</strong>), and supported team KPIs of <strong>2.5x search-originated orders</strong> (29,652 to 74,745/month) and <strong>71.3% Search CTR</strong> (peak 80.3%).</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="exp-item">
+          <div>
+            <div class="exp-date">2024 - 2025</div>
+            <div class="exp-org">Nam Thuan (Optimization Team)</div>
+            <span class="exp-loc-pill">Ho Chi Minh City</span>
+          </div>
+          <div>
+            <h3 class="exp-role">Optimization Engineer</h3>
+            <ul class="exp-bullets">
+              <li>Executed cross-departmental Gap Analysis, As-Is/To-Be BPMN process mapping, and SOP standardization across manufacturing operations to improve workflow clarity and reporting traceability.</li>
+              <li>Reconciled finishing-area material issuance against actual consumption (<strong>1.72M units issued</strong> within <strong>0.04%</strong> of norm, <strong>23%</strong> utilized; raw-accessory ledger showed <strong>36% unused stock</strong>) to surface operational inventory control gaps.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Core Competencies -->
+    <section aria-label="Core Competencies">
+      <h2 class="editorial-h2">Core <em>Competencies</em></h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Business Analysis &amp; Product Ownership</h3>
+          <div class="tag-cloud">
+            <span class="tag">Requirement Elicitation</span>
+            <span class="tag">Backlog Prioritization</span>
+            <span class="tag">Stakeholder Alignment</span>
+            <span class="tag">BRD / FRS / FDD / SRS</span>
+            <span class="tag">BDD User Stories</span>
+            <span class="tag">BPMN 2.0 (As-Is/To-Be)</span>
+            <span class="tag">Sequence Diagrams</span>
+            <span class="tag">3NF ERD</span>
+            <span class="tag">RBAC</span>
+            <span class="tag">SIT / UAT &amp; Traceability</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>IT Solution Architecture, Data &amp; Reporting</h3>
+          <div class="tag-cloud">
+            <span class="tag">BigQuery SQL</span>
+            <span class="tag">PostgreSQL 17</span>
+            <span class="tag">CTEs &amp; Window Functions</span>
+            <span class="tag">JSON / Regex</span>
+            <span class="tag">FOR UPDATE SKIP LOCKED</span>
+            <span class="tag">pgvector HNSW</span>
+            <span class="tag">Apache Airflow DAGs</span>
+            <span class="tag">Apache Superset</span>
+            <span class="tag">Power BI (DAX)</span>
+            <span class="tag">Data Dictionaries</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Domains, Governance &amp; Tools</h3>
+          <div class="tag-cloud">
+            <span class="tag">OMS / Grab / KDB / POS</span>
+            <span class="tag">Financial Reconciliation</span>
+            <span class="tag">Funnel &amp; Self-Service Flow</span>
+            <span class="tag">SBV &middot; eKYC &middot; AML</span>
+            <span class="tag">PDPL Decree 13 &middot; PCI-DSS</span>
+            <span class="tag">Lean Six Sigma</span>
+            <span class="tag">Jira &middot; Notion</span>
+            <span class="tag">Draw.io &middot; Git</span>
+            <span class="tag">Python &middot; Excel/Sheets</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Credentials -->
+    <section aria-label="Education and Certifications">
+      <h2 class="editorial-h2">Education <em>&amp; Credentials</em></h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-year">Sep 2025 - Apr 2026</div>
+          <h3>IT Business Analyst Program (PNL-BAX16)</h3>
+          <p>MindX Technology School</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-year">2023 - 2024</div>
+          <h3>MBA, Industrial Management (English-taught)</h3>
+          <p>National Taiwan University of Science and Technology (QS World #392)</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-year">2018 - 2022</div>
+          <h3>B.Eng, Industrial Systems Engineering (English-medium)</h3>
+          <p>Vietnam National University - International University</p>
+        </div>
+      </div>
+
+      <div class="cert-bar">
+        <div>
+          <strong>Languages</strong>
+          English (TOEIC 775 - Business &amp; Technical Communication; English-taught MBA) &middot; Vietnamese (Native)
+        </div>
+        <div>
+          <strong>Data &amp; BI Certifications</strong>
+          Google Data Analytics (SQL, Python) &middot; Data Analyst in Power BI
+        </div>
+        <div>
+          <strong>Process &amp; Quality</strong>
+          Data Analytics for Lean Six Sigma (Process Improvement)
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 3: BOOK-COVER CASE STUDIES SHELF -->
+  <section id="cases" class="shelf-wrap">
+    <div class="page-section">
+      <div class="shelf-intro">
+        <div>
+          <div class="eyebrow-pill">Selected Monographs &middot; 2025&ndash;2026</div>
+          <h2 class="editorial-h2" style="margin-bottom:0;">Product, IT Solution <em>&amp; BA Case Studies</em></h2>
+        </div>
+        <p class="shelf-sub">
+          Every monograph explicitly separates anonymized real baselines, verified PostgreSQL staging sandboxes, and conceptual BA specification packs.
+        </p>
+      </div>
+
+      <div class="books-grid">
+        <!-- Book 1 -->
+        <a href="ielts_eos_case.html" class="book-card">
+          <div class="book-spine spine-cobalt"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 01 &middot; 2026</span>
+              <span class="evidence-badge">Real Baseline + PG17 Sandbox</span>
+            </div>
+            <div>
+              <h3 class="book-title">IELTS EOS: EdTech Operations &amp; Telemetry Platform</h3>
+              <p class="book-subtitle">Workflows, SLAs &amp; Queue Design</p>
+            </div>
+            <p class="book-desc">
+              Diagnosed a <strong>42.8% (59/138)</strong> anonymized mid-course visibility blind spot (78.6% avg vs. 94% Tier 4 benchmark); verified concurrent &lt;24h grading queues (PostgreSQL 17 FOR UPDATE SKIP LOCKED, 0 overlap) and pgvector HNSW matching on a 100-row staging sandbox.
+            </p>
+            <div class="book-footer">
+              <span>Open Monograph</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Book 2 -->
+        <a href="flagship_data_products_2026.html#dark-store" class="book-card">
+          <div class="book-spine spine-orange"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 02 &middot; 2026</span>
+              <span class="evidence-badge orange">Architecture &amp; Concurrency</span>
+            </div>
+            <div>
+              <h3 class="book-title">Dark Store &amp; Quick Commerce (&lt;15m) for Gen Alpha</h3>
+              <p class="book-subtitle">IT Solution Architecture &amp; Ledger</p>
+            </div>
+            <p class="book-desc">
+              Architected 1.5&ndash;3.0 km hyperlocal micro-fulfillment zones (PostGIS + Uber H3), Redis Lua Single-Hash atomic reservations (Option B with {store_id} hash tag), and an append-only PostgreSQL double-entry ledger (1/1 race &amp; expiry test passing; &lt;150s picking target).
+            </p>
+            <div class="book-footer">
+              <span>Open Monograph</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Book 3 -->
+        <a href="living_wiki_okf_case.html" class="book-card">
+          <div class="book-spine spine-ink"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 03 &middot; 2026</span>
+              <span class="evidence-badge">Live Governance Tooling</span>
+            </div>
+            <div>
+              <h3 class="book-title">Living Wiki OKF: Knowledge &amp; AI Spec Governance</h3>
+              <p class="book-subtitle">Metadata Contract &amp; Health Linter</p>
+            </div>
+            <p class="book-desc">
+              Built a HYPER-aligned Open Knowledge Format (okf_type) scalar contract and read-only Python health linter (living_wiki_okf_linter.py) auditing <strong>73+ Markdown nodes</strong> with 0 stubs, 0 content orphans, and 0 schema collisions.
+            </p>
+            <div class="book-footer">
+              <span>Open Monograph</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Book 4 -->
+        <a href="nexus_bank_ba_case.html" class="book-card">
+          <div class="book-spine spine-amber"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 04 &middot; 2025</span>
+              <span class="evidence-badge amber">Conceptual Fintech BA</span>
+            </div>
+            <div>
+              <h3 class="book-title">Nexus Bank: Smart Personal Finance App</h3>
+              <p class="book-subtitle">Fintech BA &amp; Compliance Pack</p>
+            </div>
+            <p class="book-desc">
+              Authored BRD, <strong>23 BDD user stories</strong>, 12 NFRs, account-opening BPMN, FDD, ERD, sequence diagrams, <strong>28 traceable test cases</strong> (FR&harr;NFR&harr;Test), and compliance gap analysis (SBV, eKYC, AML, PDP Law 2025, PCI-DSS; targets &ge;95% OCR, &le;3s QR).
+            </p>
+            <div class="book-footer">
+              <span>Open Monograph</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Book 5 -->
+        <a href="geng_ats_ba_case.html" class="book-card">
+          <div class="book-spine spine-teal"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 05 &middot; 2026</span>
+              <span class="evidence-badge amber">Conceptual HR-Tech BA</span>
+            </div>
+            <div>
+              <h3 class="book-title">GenG ATS: Applicant Tracking System</h3>
+              <p class="book-subtitle">Functional Specs &amp; UAT Matrix</p>
+            </div>
+            <p class="book-desc">
+              Delivered FRS v1.2 (<strong>9 FR / 10 NFR</strong>), RBAC matrix, error catalog (ER01&ndash;ER08), As-Is/To-Be BPMN 2.0, ERD, field-level CV OCR parsing specs (5 fields), <strong>9 use cases</strong>, and <strong>30 UAT test cases</strong> (design targets -30% manual entry, &lt;3s search).
+            </p>
+            <div class="book-footer">
+              <span>Open Monograph</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Book 6: Seedcom Operational Analytics Companion -->
+        <a href="grab_reconciliation_case.html" class="book-card">
+          <div class="book-spine spine-cobalt"></div>
+          <div class="book-inner">
+            <div class="book-top-meta">
+              <span>VOL. 06 &middot; 2025&ndash;2026</span>
+              <span class="evidence-badge">Production Ops Case</span>
+            </div>
+            <div>
+              <h3 class="book-title">Multi-System Order &amp; P&amp;L Reconciliation</h3>
+              <p class="book-subtitle">Marketplace &times; OMS &times; KDB &times; POS</p>
+            </div>
+            <p class="book-desc">
+              Canonical join-key architecture unifying Grab, OMS, KDB, and KPOS streams with 8 standardized financial fields, 4 automated exception categories (MISSING_SOURCE, STATUS, AMOUNT, STORE), and T+1/T+7 Finance drill-downs.
+            </p>
+            <div class="book-footer">
+              <span>Open Case Study</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="deep-dive-bar">
+        <strong style="font-size:14px;">More Portfolio Pages:</strong>
+        <div class="deep-dive-links">
+          <a href="flagship_data_products_2026.html" class="mini-pill">Flagship 2026 Suite</a>
+          <a href="financial_dashboard_case.html" class="mini-pill">Automated P&amp;L Dashboard</a>
+          <a href="seedcom_case.html" class="mini-pill">Seedcom Store Ops</a>
+          <a href="manufacturing_case.html" class="mini-pill">Nam Thuan BPMN &amp; Lean</a>
+          <a href="index.html" class="mini-pill">Classic Full Portfolio &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CONTACT CTA -->
+  <section id="contact" class="page-section">
+    <div class="contact-banner">
+      <div>
+        <h2>Ready to bridge business strategy &amp; <em>IT solution delivery.</em></h2>
+        <p>Available for IT Business Analyst, Product BA, Associate Product Owner, and IT Solution Analyst interviews in Ho Chi Minh City or remote.</p>
+      </div>
+      <div class="contact-actions">
+        <a href="mailto:pqhuy.0127@gmail.com" class="btn btn-white">Email Huy</a>
+        <a href="assets/cv/PHAM_QUANG_HUY_GENERAL-BA-DA-DATA-PRODUCT-CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download PDF CV</a>
+        <a href="https://github.com/huyquangphamname" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Pham Quang Huy &middot; IT Business Analyst &middot; Ho Chi Minh City</span>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <a href="#home">Back to Cover &uarr;</a>
+      <a href="index.html">Classic Portfolio</a>
+      <a href="flagship_data_products_2026.html">Flagship 2026</a>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Copy Public Link helper for Career Advisor sharing
+    const copyBtn = document.getElementById("copyLinkBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const shareUrl = window.location.protocol.startsWith("http")
+          ? window.location.href.split("#")[0]
+          : "https://huyquangphamname.github.io/huy-portfolio/book_portfolio.html";
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyBtn.textContent = "Copied Public Link!";
+          setTimeout(() => { copyBtn.textContent = "Copy Public Link"; }, 2200);
+        } catch {
+          window.prompt("Copy public portfolio link:", shareUrl);
+        }
+      });
+    }
+
+    // 2. Interactive Spring-Pendulum Lanyard Pass (Mouse + Touch compatible)
+    (function initLanyardPhysics() {
+      const stage = document.getElementById("lanyardStage");
+      const card = document.getElementById("passCard");
+      const strapLeft = document.getElementById("strapLeft");
+      const strapRight = document.getElementById("strapRight");
+      if (!stage || !card || !strapLeft || !strapRight) return;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let dragging = false;
+      let startPointer = { x: 0, y: 0 };
+      let dragOrigin = { x: 0, y: 0 };
+      let pos = { x: 0, y: 0 };
+      let vel = { x: 0, y: 0 };
+      let idlePhase = 0;
+
+      function updateStraps(dx, dy, angleDeg) {
+        const w = stage.clientWidth || 1000;
+        const cx = w / 2;
+        const anchorSpread = Math.min(48, Math.max(26, w * 0.04));
+        const topY = -40;
+        const claspBaseY = window.innerWidth <= 720 ? 174 : 204;
+
+        const rad = (angleDeg * Math.PI) / 180;
+        const claspX = cx + dx - Math.sin(rad) * 14;
+        const claspY = claspBaseY + dy;
+
+        const midY = (topY + claspY) * 0.56;
+        const bendX = dx * 0.35;
+
+        strapLeft.setAttribute(
+          "d",
+          `M ${cx - anchorSpread} ${topY} Q ${cx - anchorSpread * 0.4 + bendX} ${midY}, ${claspX - 3} ${claspY}`
+        );
+        strapRight.setAttribute(
+          "d",
+          `M ${cx + anchorSpread} ${topY} Q ${cx + anchorSpread * 0.4 + bendX} ${midY}, ${claspX + 3} ${claspY}`
+        );
+      }
+
+      function onPointerDown(e) {
+        dragging = true;
+        card.setPointerCapture(e.pointerId);
+        startPointer = { x: e.clientX, y: e.clientY };
+        dragOrigin = { x: pos.x, y: pos.y };
+        vel = { x: 0, y: 0 };
+      }
+
+      function onPointerMove(e) {
+        if (!dragging) return;
+        const maxPullX = Math.min(180, window.innerWidth * 0.34);
+        const maxPullY = 120;
+        const rawX = dragOrigin.x + (e.clientX - startPointer.x);
+        const rawY = dragOrigin.y + (e.clientY - startPointer.y);
+        pos.x = Math.max(-maxPullX, Math.min(maxPullX, rawX));
+        pos.y = Math.max(-36, Math.min(maxPullY, rawY));
+      }
+
+      function onPointerUp(e) {
+        if (!dragging) return;
+        dragging = false;
+        try { card.releasePointerCapture(e.pointerId); } catch {}
+        // Small playful kick if tapped without moving far
+        if (Math.abs(pos.x) < 6 && Math.abs(pos.y) < 6) {
+          vel.x += (Math.random() > 0.5 ? 1 : -1) * 14;
+        }
+      }
+
+      card.addEventListener("pointerdown", onPointerDown);
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", onPointerUp);
+      window.addEventListener("pointercancel", onPointerUp);
+
+      function tick() {
+        if (!dragging) {
+          const stiffness = 0.085;
+          const damping = 0.86;
+          vel.x = (vel.x - pos.x * stiffness) * damping;
+          vel.y = (vel.y - pos.y * stiffness) * damping;
+          pos.x += vel.x;
+          pos.y += vel.y;
+          idlePhase += 0.022;
+        }
+
+        const idleSway = reducedMotion || dragging ? 0 : Math.sin(idlePhase) * 2.2;
+        const tilt = Math.max(-18, Math.min(18, pos.x * -0.095 + vel.x * -0.35 + idleSway));
+        card.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+        updateStraps(pos.x, pos.y, tilt);
+        requestAnimationFrame(tick);
+      }
+
+      updateStraps(0, 0, 0);
+      requestAnimationFrame(tick);
+      window.addEventListener("resize", () => updateStraps(pos.x, pos.y, 0));
+    })();
+
+    // 3. Delicate Orange Dot Cursor Trail (Desktop fine-pointer only)
+    (function initOrangeTrail() {
+      if (!window.matchMedia("(pointer: fine)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const count = 6;
+      const dots = [];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "cursor-dot";
+        const size = 9 - i * 1.1;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        document.body.appendChild(el);
+        dots.push({ el, x: -50, y: -50 });
+      }
+
+      let mouse = { x: -50, y: -50 };
+      let visible = false;
+
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (!visible) {
+          visible = true;
+          dots.forEach((d, idx) => { d.el.style.opacity = String(0.68 - idx * 0.1); });
+        }
+      });
+
+      document.addEventListener("mouseleave", () => {
+        visible = false;
+        dots.forEach((d) => { d.el.style.opacity = "0"; });
+      });
+
+      function animateTrail() {
+        let tx = mouse.x;
+        let ty = mouse.y;
+        dots.forEach((d) => {
+          d.x += (tx - d.x) * 0.34;
+          d.y += (ty - d.y) * 0.34;
+          d.el.style.transform = `translate3d(${d.x}px, ${d.y}px, 0) translate(-50%, -50%)`;
+          tx = d.x;
+          ty = d.y;
+        });
+        requestAnimationFrame(animateTrail);
+      }
+      requestAnimationFrame(animateTrail);
+    })();
+  </script>
+</body>
+</html>
