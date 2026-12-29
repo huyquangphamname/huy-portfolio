@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pham Quang Huy — IT Business Analyst | Book-Cover Portfolio &amp; CV</title>
   <meta name="description" content="Interactive editorial book-cover portfolio and career advisor CV pack for Pham Quang Huy — IT Business Analyst, Product Owner &amp; IT Solution Delivery.">
+  <script src="js/page-turn.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1432,11 +1433,11 @@
         <span>Quang Huy</span>
       </a>
       <div class="nav-links">
-        <a href="#home" class="nav-link">Cover</a>
-        <a href="#cv" class="nav-link active">CV &amp; Pack</a>
-        <a href="#cases" class="nav-link">Case Studies</a>
-        <a href="#contact" class="nav-link">Contact</a>
-        <a href="flagship_data_products_2026.html" class="nav-link outline">Flagship 2026</a>
+        <a href="#home" class="nav-link active" data-spy="home">Cover</a>
+        <a href="project_book.html" class="nav-link">Project Book</a>
+        <a href="#cv" class="nav-link" data-spy="cv">CV &amp; Pack</a>
+        <a href="#cases" class="nav-link" data-spy="cases">Case Studies</a>
+        <a href="#contact" class="nav-link" data-spy="contact">Contact</a>
         <a href="index.html" class="nav-link outline">Classic Index</a>
       </div>
     </div>
@@ -1709,9 +1710,12 @@
           <div class="eyebrow-pill">Selected Monographs &middot; 2025&ndash;2026</div>
           <h2 class="editorial-h2" style="margin-bottom:0;">Product, IT Solution <em>&amp; BA Case Studies</em></h2>
         </div>
-        <p class="shelf-sub">
-          Every monograph explicitly separates anonymized real baselines, verified PostgreSQL staging sandboxes, and conceptual BA specification packs.
-        </p>
+        <div>
+          <p class="shelf-sub" style="margin-bottom:14px;">
+            Every monograph explicitly separates anonymized real baselines, verified PostgreSQL staging sandboxes, and conceptual BA specification packs.
+          </p>
+          <a href="project_book.html?open=1" class="btn btn-cobalt">Open 3D Project Book &rarr;</a>
+        </div>
       </div>
 
       <div class="books-grid">
@@ -2104,6 +2108,41 @@
         requestAnimationFrame(animateTrail);
       }
       requestAnimationFrame(animateTrail);
+    })();
+
+    // 4. Dynamic Scroll-Spy so Cover / CV & Pack / Case Studies / Contact tabs highlight accurately
+    (function initNavSpy() {
+      const spyLinks = Array.from(document.querySelectorAll(".nav-link[data-spy]"));
+      const sections = spyLinks
+        .map((a) => ({ id: a.dataset.spy, el: document.getElementById(a.dataset.spy), link: a }))
+        .filter((s) => s.el);
+      if (!sections.length) return;
+
+      function setActive(id) {
+        spyLinks.forEach((a) => a.classList.toggle("active", a.dataset.spy === id));
+      }
+
+      spyLinks.forEach((a) => {
+        a.addEventListener("click", () => {
+          setActive(a.dataset.spy);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length) setActive(visible[0].target.id);
+          },
+          { rootMargin: "-25% 0px -50% 0px", threshold: [0.1, 0.25, 0.5] }
+        );
+        sections.forEach((s) => observer.observe(s.el));
+      }
+      // Sync initial hash cleanly
+      const initId = (window.location.hash || "#home").replace("#", "");
+      if (sections.some((s) => s.id === initId)) setActive(initId);
     })();
   </script>
 </body>

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Project Book — Pham Quang Huy | Interactive Page-Turning Monographs</title>
+  <meta name="description" content="Interactive 3D page-turning project book showcasing Pham Quang Huy's IT Business Analyst, Product Owner, and IT Solution case studies (2025-2026).">
+  <script src="js/page-turn.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600;1,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --cream: #FBF9F4;
+      --mist: #F5F7FC;
+      --ink: #081034;
+      --cobalt: #1644FF;
+      --cobalt-deep: #0A228A;
+      --orange: #F24B05;
+      --amber: #F5A623;
+      --teal: #0F766E;
+      --slate: #475569;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --page-w: min(460px, 43vw);
+      --page-h: min(560px, 68svh);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    /* Shared Editorial Nav */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+      color: var(--cobalt);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #FF6B2B);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px -4px rgba(242, 75, 5, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: var(--mist); color: var(--cobalt); }
+    .nav-link.active { background: var(--cobalt); color: #FFFFFF; }
+    .nav-link.outline { border: 1px solid var(--line); color: var(--slate); }
+    .nav-link.outline:hover { border-color: var(--cobalt); color: var(--cobalt); background: #EEF2FF; }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      min-height: calc(100svh - 62px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px 92px;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(22, 68, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(242, 75, 5, 0.04) 0%, transparent 45%),
+        #FFFFFF;
+      overflow: hidden;
+    }
+
+    .stage-hint {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 58px;
+      display: block;
+      text-align: center;
+      line-height: 1.5;
+      max-width: 680px;
+      position: relative;
+      z-index: 5;
+    }
+    .stage-hint em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2em;
+      color: var(--cobalt);
+    }
+
+    /* ================= 3D BOOK ASSEMBLY ================= */
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      touch-action: pan-y;
+    }
+
+    .book-shell {
+      position: relative;
+      width: calc(var(--page-w) * 2);
+      height: var(--page-h);
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(.22, 1, .36, 1);
+      transform: translateX(-25%) rotateX(7deg) rotateY(-20deg) rotateZ(-2deg);
+    }
+
+    .book-shell.is-open {
+      transform: translateX(0%) rotateX(1deg) rotateY(0deg) rotateZ(0deg);
+    }
+
+    /* Soft floating floor shadow */
+    .book-shadow {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: calc(var(--page-w) * 1.9);
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(8, 16, 52, 0.2), rgba(8, 16, 52, 0) 70%);
+      transform: translateX(-50%);
+      pointer-events: none;
+      transition: opacity 0.6s ease, width 0.6s ease;
+    }
+    .book-shell:not(.is-open) + .book-shadow {
+      width: calc(var(--page-w) * 1.15);
+    }
+
+    /* Individual 3D flipping sheet (anchored at book spine: left: 50%) */
+    .leaf {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: var(--page-w);
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(.645, .045, .355, 1);
+      cursor: pointer;
+    }
+
+    .leaf.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(8, 16, 52, 0.08);
+    }
+
+    .face-front {
+      border-radius: 4px 18px 18px 4px;
+      background: var(--cream);
+      box-shadow:
+        inset 14px 0 24px -14px rgba(8, 16, 52, 0.16),
+        6px 0 0 -2px #EFECE4,
+        12px 0 0 -4px #E6E2D8;
+      padding: 32px 30px 26px 34px;
+    }
+
+    .face-back {
+      transform: rotateY(180deg);
+      border-radius: 18px 4px 4px 18px;
+      background: var(--cream);
+      box-shadow:
+        inset -14px 0 24px -14px rgba(8, 16, 52, 0.16),
+        -6px 0 0 -2px #EFECE4,
+        -12px 0 0 -4px #E6E2D8;
+      padding: 32px 34px 26px 30px;
+    }
+
+    /* Hardcover Front (Leaf 0 Front) */
+    .cover-front {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(242, 75, 5, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 18% 82%, rgba(79, 107, 255, 0.45) 0%, transparent 55%),
+        linear-gradient(145deg, #081034 0%, #0E2480 54%, #1644FF 100%);
+      color: #FFFFFF;
+      border: 0;
+      box-shadow:
+        inset 18px 0 22px -10px rgba(0, 0, 0, 0.38),
+        inset 24px 0 0 -22px rgba(255, 255, 255, 0.28),
+        8px 0 0 -1px #F5F2EA,
+        14px 0 0 -2px #E5E0D5,
+        19px 0 0 -3px #0A228A,
+        0 30px 60px -18px rgba(8, 16, 52, 0.42);
+      padding: 32px 32px 28px 38px;
+    }
+
+    .cover-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .cover-front > * { position: relative; z-index: 2; }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #BFDBFE;
+    }
+
+    .cover-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+
+    .cover-title {
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+    }
+    .cover-title em {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.15em;
+      color: #FDE68A;
+      margin-top: 2px;
+    }
+
+    .cover-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 300px;
+    }
+
+    .cover-bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding-top: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    /* Color-coded chapter themes */
+    .theme-cobalt { background: linear-gradient(160deg, #1644FF 0%, #0D2BB5 100%); color: #FFFFFF; border: 0; }
+    .theme-orange { background: linear-gradient(160deg, #F24B05 0%, #C63A00 100%); color: #FFFFFF; border: 0; }
+    .theme-ink { background: linear-gradient(160deg, #081034 0%, #172554 100%); color: #FFFFFF; border: 0; }
+    .theme-amber { background: linear-gradient(160deg, #F5A623 0%, #D97706 100%); color: #081034; border: 0; }
+    .theme-teal { background: linear-gradient(160deg, #0F766E 0%, #0B4F4A 100%); color: #FFFFFF; border: 0; }
+    .theme-royal { background: linear-gradient(160deg, #1D4ED8 0%, #1E3A8A 100%); color: #FFFFFF; border: 0; }
+
+    .chap-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .chap-title {
+      font-size: clamp(24px, 2.4vw, 31px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-top: 10px;
+    }
+    .chap-title em {
+      display: block;
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.18em;
+      margin-top: 2px;
+    }
+    .chap-lead {
+      font-size: 14px;
+      line-height: 1.56;
+      opacity: 0.94;
+      margin-top: 12px;
+    }
+    .chap-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 0.9;
+      opacity: 0.25;
+      align-self: flex-end;
+    }
+
+    /* Right Cream Detail Page Content */
+    .pg-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(8, 16, 52, 0.1);
+    }
+    .pg-badge {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      color: var(--cobalt);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .pg-badge.orange { background: #FFF1EB; color: var(--orange); }
+    .pg-badge.amber { background: #FFF7E6; color: #9A6000; }
+
+    .pg-body {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin: 16px 0 auto;
+    }
+    .pg-block h4 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+    .pg-block p {
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: #1E293B;
+    }
+
+    .pg-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .stat-tile {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+    .stat-tile strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .stat-tile span {
+      font-size: 11.5px;
+      color: var(--slate);
+      line-height: 1.35;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .pg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(8, 16, 52, 0.16);
+    }
+    .pg-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .pg-cta:hover { background: var(--cobalt); transform: translateY(-1px); }
+    .pg-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Controls (Open button, arrows, color dots) */
+    .open-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 26px -10px rgba(8, 16, 52, 0.22);
+      transition: all 0.2s ease;
+    }
+    .open-btn:hover { background: var(--ink); color: #FFFFFF; transform: translateY(-2px); }
+    .open-btn.hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
+
+    .book-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px -10px rgba(8, 16, 52, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      z-index: 30;
+    }
+    .book-arrow.show { opacity: 1; pointer-events: auto; }
+    .book-arrow:hover:not(:disabled) { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; transform: translateY(-50%) scale(1.06); }
+    .book-arrow:disabled { opacity: 0.25; cursor: default; }
+    #prevBtn { left: max(14px, 3vw); }
+    #nextBtn { right: max(14px, 3vw); }
+
+    .dots-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 14px 32px -12px rgba(8, 16, 52, 0.18);
+      z-index: 40;
+    }
+    .dot-btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--dot-color, var(--cobalt));
+      opacity: 0.4;
+      cursor: pointer;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      padding: 0;
+    }
+    .dot-btn:hover { opacity: 0.85; transform: scale(1.2); }
+    .dot-btn.active { opacity: 1; transform: scale(1.35); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--dot-color, var(--cobalt)); }
+    .close-book-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .close-book-btn:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+    /* ================= PHONE / SMALL TABLET READER (< 768px) ================= */
+    .mobile-reader {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .m-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 44px -18px rgba(8, 16, 52, 0.2);
+      background: var(--cream);
+      transition: opacity 0.25s ease, transform 0.28s ease;
+    }
+    .m-card.turning { opacity: 0.2; transform: translateX(-16px) scale(0.985); }
+    .m-top { padding: 24px 22px; }
+    .m-bottom { padding: 20px 22px 22px; background: var(--cream); display: flex; flex-direction: column; gap: 12px; }
+    .m-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .m-btn {
+      flex: 1;
+      height: 46px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .m-btn.primary { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+    .m-btn:disabled { opacity: 0.35; cursor: default; }
+
+    @media (max-width: 960px) {
+      :root {
+        --page-w: min(334px, 42vw);
+        --page-h: 540px;
+      }
+      .nav-inner { padding: 12px 18px; gap: 10px; }
+      .nav-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-link { font-size: 13px; padding: 7px 11px; }
+      .face-front, .face-back, .cover-front { padding: 22px 20px 20px; }
+      .book-arrow { width: 40px; height: 40px; font-size: 16px; }
+      #prevBtn { left: 8px; }
+      #nextBtn { right: 8px; }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 18px 8px;
+      }
+      .nav-links {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: calc(100% + 36px);
+        margin: 0 -18px;
+        padding: 0 18px 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-link { flex: none; min-height: 38px; display: inline-flex; align-items: center; padding: 0 13px; }
+      .book-viewport, .open-btn, .book-arrow, .book-shadow { display: none !important; }
+      .mobile-reader { display: flex; }
+      .stage { justify-content: flex-start; padding: 16px 16px 32px; min-height: auto; }
+      .stage-hint { margin-bottom: 14px; font-size: 13px; }
+      .dots-bar {
+        position: static;
+        transform: none;
+        margin: 18px auto 0;
+        gap: 10px;
+        padding: 9px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-shell, .leaf { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="book_portfolio.html#home" class="brand">
+        <span class="brand-mark">QH</span>
+        <span>Quang Huy</span>
+      </a>
+      <div class="nav-links">
+        <a href="book_portfolio.html#home" class="nav-link">Cover</a>
+        <a href="project_book.html" class="nav-link active">Project Book</a>
+        <a href="book_portfolio.html#cv" class="nav-link">CV &amp; Pack</a>
+        <a href="book_portfolio.html#cases" class="nav-link">Case Studies</a>
+        <a href="book_portfolio.html#contact" class="nav-link">Contact</a>
+        <a href="index.html" class="nav-link outline">Classic Index</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <p class="stage-hint" id="stageHint">Click the cover or press <em>Open Project Book</em> to turn pages (swipe or &larr;/&rarr; keys).</p>
+
+    <!-- Desktop & Tablet 3D CSS Flipbook -->
+    <div class="book-viewport" id="bookViewport">
+      <div class="book-shell" id="bookShell"></div>
+    </div>
+    <div class="book-shadow" id="bookShadow"></div>
+
+    <button type="button" class="open-btn" id="openBookBtn">Open Project Book &rarr;</button>
+    <button type="button" class="book-arrow" id="prevBtn" aria-label="Previous page">&larr;</button>
+    <button type="button" class="book-arrow" id="nextBtn" aria-label="Next page">&rarr;</button>
+
+    <!-- Phone Swipeable Single-Page Reader -->
+    <section class="mobile-reader" id="mobileReader" aria-label="Mobile Project Book Reader">
+      <div class="m-card" id="mCard"></div>
+      <div class="m-nav-row">
+        <button type="button" class="m-btn" id="mPrevBtn">&larr; Prev</button>
+        <button type="button" class="m-btn primary" id="mNextBtn">Next &rarr;</button>
+      </div>
+    </section>
+
+    <div class="dots-bar" id="dotsBar" aria-label="Chapter progress"></div>
+  </main>
+
+  <script>
+    const SPREADS = [
+      {
+        dot: "#1644FF",
+        theme: "theme-cobalt",
+        kicker: "Chapter 01 · Profile",
+        title: "Hello,",
+        titleEm: "I am Quang Huy.",
+        lead: "IT Business Analyst moving toward Product Owner & IT Solution Delivery — translating complex operations into clear specs, data contracts, and tested releases.",
+        num: "01",
+        badge: "Career Overview",
+        badgeCls: "",
+        year: "2024–2026",
+        blocks: [
+          { h: "Education", p: "English-taught MBA in Industrial Management (NTUST, QS #392) · B.Eng in Industrial Systems Engineering (VNU-IU) · MindX IT BA (PNL-BAX16) · TOEIC 775." },
+          { h: "Experience", p: "Seedcom Food (Coretech Team, 2025–2026) & Nam Thuan (Optimization Team, 2024–2025), bridging Operations, Finance, Product, and Engineering." }
+        ],
+        stats: [
+          { n: "152", d: "Jira requests delivered in 6 mo (86.67% Aug on-time)" },
+          { n: "232", d: "Stores covered across ops & P&L reporting" }
+        ],
+        ctaLabel: "Open Full CV & Pack",
+        ctaHref: "book_portfolio.html#cv",
+        pageNum: "01 / 07"
+      },
+      {
+        dot: "#0F766E",
+        theme: "theme-teal",
+        kicker: "VOL. 01 · EdTech Operations",
+        title: "IELTS EOS",
+        titleEm: "Workflows & SLAs",
+        lead: "Diagnosing hidden mid-course drop-off across 138 anonymized instructors and architecting deterministic <24h grading SLA queues on PostgreSQL 17.",
+        num: "02",
+        badge: "Real Baseline + Sandbox",
+        badgeCls: "",
+        year: "2026",
+        blocks: [
+          { h: "Anonymized Real Baseline (T10.2026, N=138)", p: "42.8% (59/138) mid-course visibility blind spot; 78.6% active band-up average vs. 94% / 10.0/10 Tier 4 benchmark. Formalized <24h grading SLA & <=2 reschedule/course rules." },
+          { h: "Staging Sandbox (100-row PG17)", p: "Verified concurrent grading queue locking via FOR UPDATE SKIP LOCKED (0 worker overlap) and pgvector HNSW matching (vector(16) sandbox vs. vector(1536) prod)." }
+        ],
+        stats: [
+          { n: "42.8%", d: "Mid-course blind spot diagnosed (59/138)" },
+          { n: "0", d: "Worker overlap in SKIP LOCKED test" }
+        ],
+        ctaLabel: "Read IELTS EOS Case",
+        ctaHref: "ielts_eos_case.html",
+        pageNum: "02 / 07"
+      },
+      {
+        dot: "#F24B05",
+        theme: "theme-orange",
+        kicker: "VOL. 02 · Quick Commerce",
+        title: "Dark Store",
+        titleEm: "Under 15 Minutes",
+        lead: "Hyperlocal micro-fulfillment solution architecture combining geospatial indexing, atomic stock reservations, and an append-only double-entry ledger.",
+        num: "03",
+        badge: "Architecture Spec",
+        badgeCls: "orange",
+        year: "2026",
+        blocks: [
+          { h: "Geospatial & Reservation Layer", p: "1.5–3.0 km delivery zones using PostGIS + Uber H3 geofencing paired with Redis Lua Single-Hash atomic reservations (Option B with {store_id} cluster hash tag + expiry sweeper)." },
+          { h: "Ledger Integrity & Targets", p: "Append-only PostgreSQL double-entry inventory ledger (never DELETE rows). Passed 1/1 concurrent race & expiry test; <150s picking and <1.5% FEFO shrinkage targets." }
+        ],
+        stats: [
+          { n: "1.5–3km", d: "Hyperlocal PostGIS + H3 catchment" },
+          { n: "1 / 1", d: "Race & expiry concurrency test passed" }
+        ],
+        ctaLabel: "Read Dark Store Spec",
+        ctaHref: "flagship_data_products_2026.html#dark-store",
+        pageNum: "03 / 07"
+      },
+      {
+        dot: "#081034",
+        theme: "theme-ink",
+        kicker: "VOL. 03 · Knowledge Systems",
+        title: "Living Wiki",
+        titleEm: "OKF Governance",
+        lead: "Preventing AI-agent hallucination and documentation drift with a human-first scalar metadata contract and zero-token health linter.",
+        num: "04",
+        badge: "Live Tooling",
+        badgeCls: "",
+        year: "2026",
+        blocks: [
+          { h: "HYPER Schema Contract", p: "Defined scalar okf_type frontmatter contract isolating project specs from multitext Obsidian registries so notes remain readable offline without AI credits." },
+          { h: "Automated Linter Audit", p: "Built read-only Python linter (living_wiki_okf_linter.py) continuously verifying node integrity across the entire operational knowledge base." }
+        ],
+        stats: [
+          { n: "73+", d: "Markdown nodes audited cleanly" },
+          { n: "0 / 0 / 0", d: "Empty stubs, orphans & collisions" }
+        ],
+        ctaLabel: "Read Living Wiki Case",
+        ctaHref: "living_wiki_okf_case.html",
+        pageNum: "04 / 07"
+      },
+      {
+        dot: "#D97706",
+        theme: "theme-amber",
+        kicker: "VOL. 04 · Fintech BA",
+        title: "Nexus Bank",
+        titleEm: "Smart Personal Finance",
+        lead: "End-to-end conceptual mobile banking requirements pack linking regulatory obligations, user flows, data models, and full QA traceability.",
+        num: "05",
+        badge: "Conceptual BA Case",
+        badgeCls: "amber",
+        year: "2025",
+        blocks: [
+          { h: "BA Deliverables Pack", p: "BRD, 23 BDD user stories, 12 NFRs, As-Is/To-Be account-opening BPMN, FDD, ERD, sequence diagrams, weighted readiness scorecard & 28 traceable test cases (FR↔NFR↔Test)." },
+          { h: "Compliance & Design Targets", p: "Gap analysis across SBV, eKYC, AML, PDP Law 2025 & PCI-DSS. Targets: >=95% eKYC OCR, <=3s QR transfer (MFA above 2M VND), and Personal Finance Management." }
+        ],
+        stats: [
+          { n: "23", d: "BDD user stories across 3 MVP epics" },
+          { n: "28", d: "Traceable FR↔NFR↔Test cases" }
+        ],
+        ctaLabel: "Read Nexus Bank Case",
+        ctaHref: "nexus_bank_ba_case.html",
+        pageNum: "05 / 07"
+      },
+      {
+        dot: "#0B4F4A",
+        theme: "theme-teal",
+        kicker: "VOL. 05 · HR-Tech BA",
+        title: "GenG ATS",
+        titleEm: "Applicant Tracking",
+        lead: "Structured functional specification and UAT traceability matrix turning manual spreadsheet hiring into a 4-stage screening workflow.",
+        num: "06",
+        badge: "Conceptual BA Case",
+        badgeCls: "amber",
+        year: "2026",
+        blocks: [
+          { h: "Functional Spec (FRS v1.2)", p: "9 FR / 10 NFR, RBAC matrix, standardized error catalog (ER01–ER08), As-Is/To-Be BPMN 2.0, ERD & field-level CV upload/OCR parsing specs (5 core fields)." },
+          { h: "Traceability & Targets", p: "9 use cases mapped 1-to-1 to sequence diagrams and 30 UAT test cases covering 100% of use cases. Conceptual targets: -30% manual entry & <3s candidate search." }
+        ],
+        stats: [
+          { n: "9 / 10", d: "FR & NFR specs with RBAC & ER01–ER08" },
+          { n: "30", d: "UAT test cases (100% UC coverage)" }
+        ],
+        ctaLabel: "Read GenG ATS Case",
+        ctaHref: "geng_ats_ba_case.html",
+        pageNum: "06 / 07"
+      },
+      {
+        dot: "#1D4ED8",
+        theme: "theme-royal",
+        kicker: "VOL. 06 · Production Ops",
+        title: "Reconciliation",
+        titleEm: "& Next Conversation",
+        lead: "Multi-channel Grab × OMS × KDB × KPOS reconciliation, automated monthly P&L reporting (~80% less manual effort), and how to connect privately.",
+        num: "07",
+        badge: "Production Case",
+        badgeCls: "",
+        year: "2025–2026",
+        blocks: [
+          { h: "Canonical Key & Exception Engine", p: "Unified Grab, OMS, KDB & KPOS order streams with 8 standardized financial fields, 4 automated exception flags (MISSING_SOURCE, STATUS, AMOUNT, STORE) & T+1/T+7 drill-downs." },
+          { h: "Connect Privately", p: "Email: pqhuy.0127@gmail.com. Phone number and ATS Word (.docx) copy are shared directly after you leave your email/phone via the contact inquiry card." }
+        ],
+        stats: [
+          { n: "~80%", d: "Manual monthly P&L effort reduced" },
+          { n: "3,045", d: "KPOS peak orders/day QA validated" }
+        ],
+        ctaLabel: "Leave Contact / Request Phone",
+        ctaHref: "book_portfolio.html#contact",
+        pageNum: "07 / 07"
+      }
+    ];
+
+    // Build 3D CSS Leaves:
+    // Leaf 0 front = Hardcover, Leaf 0 back = Spread 0 Left
+    // Leaf k (1..6) front = Spread k-1 Right, Leaf k back = Spread k Left
+    // Leaf 7 front = Spread 6 Right, Leaf 7 back = Back Hardcover
+    const shell = document.getElementById("bookShell");
+    const totalLeaves = SPREADS.length + 1;
+    const leaves = [];
+
+    function renderChapterFace(s) {
+      return `
+        <div>
+          <div class="chap-kicker">${s.kicker}</div>
+          <h2 class="chap-title">${s.title}<em>${s.titleEm}</em></h2>
+          <p class="chap-lead">${s.lead}</p>
+        </div>
+        <div class="chap-num">${s.num}</div>
+      `;
+    }
+
+    function renderDetailFace(s) {
+      const blocksHtml = s.blocks.map(b => `<div class="pg-block"><h4>${b.h}</h4><p>${b.p}</p></div>`).join("");
+      const statsHtml = s.stats.map(st => `<div class="stat-tile"><strong>${st.n}</strong><span>${st.d}</span></div>`).join("");
+      return `
+        <div class="pg-meta">
+          <span class="pg-badge ${s.badgeCls}">${s.badge}</span>
+          <span>${s.year}</span>
+        </div>
+        <div class="pg-body">
+          ${blocksHtml}
+          <div class="pg-stats">${statsHtml}</div>
+        </div>
+        <div class="pg-actions">
+          <a href="${s.ctaHref}" class="pg-cta">${s.ctaLabel} &rarr;</a>
+          <span class="pg-num">${s.pageNum}</span>
+        </div>
+      `;
+    }
+
+    for (let i = 0; i < totalLeaves; i++) {
+      const leaf = document.createElement("div");
+      leaf.className = "leaf";
+      leaf.dataset.index = String(i);
+
+      const front = document.createElement("div");
+      const back = document.createElement("div");
+
+      if (i === 0) {
+        front.className = "face face-front cover-front";
+        front.innerHTML = `
+          <div class="cover-top">
+            <span>Selected Monographs</span>
+            <span>Vol. 2026</span>
+          </div>
+          <div>
+            <img src="assets/images/huy-portrait.jpg" alt="Pham Quang Huy" class="cover-avatar" draggable="false">
+            <h1 class="cover-title">Pham Quang Huy<em>Project Book</em></h1>
+            <p class="cover-sub">IT Business Analyst &middot; Product Owner &amp; IT Solution Delivery. Seven color-coded chapters covering real baselines, PG17 sandboxes &amp; BA specs.</p>
+          </div>
+          <div class="cover-bottom-bar">
+            <span>HCMC &middot; 2025&ndash;2026</span>
+            <span>Click to open &rarr;</span>
+          </div>
+        `;
+        back.className = `face face-back ${SPREADS[0].theme}`;
+        back.innerHTML = renderChapterFace(SPREADS[0]);
+      } else if (i < SPREADS.length) {
+        front.className = "face face-front";
+        front.innerHTML = renderDetailFace(SPREADS[i - 1]);
+        back.className = `face face-back ${SPREADS[i].theme}`;
+        back.innerHTML = renderChapterFace(SPREADS[i]);
+      } else {
+        front.className = "face face-front";
+        front.innerHTML = renderDetailFace(SPREADS[i - 1]);
+        back.className = "face face-back cover-front";
+        back.innerHTML = `
+          <div class="cover-top"><span>End of Volume</span><span>Thank you</span></div>
+          <div>
+            <h2 class="cover-title">Ready to<em>work together.</em></h2>
+            <p class="cover-sub">Flip back to explore any monograph or open the full CV &amp; Contact Pack.</p>
+          </div>
+          <div class="cover-bottom-bar">
+            <span>pqhuy.0127@gmail.com</span>
+            <span>&copy; 2026</span>
+          </div>
+        `;
+      }
+
+      leaf.appendChild(front);
+      leaf.appendChild(back);
+      shell.appendChild(leaf);
+      leaves.push(leaf);
+    }
+
+    // flippedCount = 0 means closed cover; 1..7 means spread (flippedCount - 1) open
+    let flippedCount = 0;
+
+    const openBtn = document.getElementById("openBookBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsBar = document.getElementById("dotsBar");
+    const stageHint = document.getElementById("stageHint");
+
+    function updateZIndices() {
+      leaves.forEach((leaf, i) => {
+        if (i < flippedCount) {
+          leaf.classList.add("flipped");
+          leaf.style.zIndex = String(i + 1);
+        } else {
+          leaf.classList.remove("flipped");
+          leaf.style.zIndex = String(totalLeaves - i);
+        }
+      });
+    }
+
+    function renderDots() {
+      dotsBar.innerHTML = "";
+      SPREADS.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "dot-btn" + ((flippedCount - 1 === idx || (window.innerWidth <= 760 && mobileIdx === idx)) ? " active" : "");
+        b.style.setProperty("--dot-color", s.dot);
+        b.setAttribute("aria-label", `Go to chapter ${idx + 1}: ${s.title}`);
+        b.addEventListener("click", () => {
+          if (window.innerWidth <= 760) {
+            goMobile(idx);
+          } else {
+            goSpread(idx + 1);
+          }
+        });
+        dotsBar.appendChild(b);
+      });
+      if (flippedCount > 0 && window.innerWidth > 760) {
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "close-book-btn";
+        closeBtn.textContent = "Close";
+        closeBtn.addEventListener("click", () => goSpread(0));
+        dotsBar.appendChild(closeBtn);
+      }
+    }
+
+    function goSpread(n) {
+      flippedCount = Math.max(0, Math.min(SPREADS.length, n));
+      const isOpen = flippedCount > 0;
+      shell.classList.toggle("is-open", isOpen);
+      openBtn.classList.toggle("hidden", isOpen);
+      prevBtn.classList.toggle("show", isOpen);
+      nextBtn.classList.toggle("show", isOpen);
+      prevBtn.disabled = flippedCount <= 0;
+      nextBtn.disabled = flippedCount >= SPREADS.length;
+      stageHint.innerHTML = isOpen
+        ? `Chapter <strong>${flippedCount}</strong> of ${SPREADS.length} &middot; click any page edge, dots below, or press &larr;/&rarr; keys.`
+        : `Click the cover or press <em>Open Project Book</em> to turn pages.`;
+      updateZIndices();
+      renderDots();
+    }
+
+    openBtn.addEventListener("click", () => goSpread(1));
+    prevBtn.addEventListener("click", () => goSpread(flippedCount - 1));
+    nextBtn.addEventListener("click", () => goSpread(flippedCount + 1));
+
+    // Clicking pages turns forward/back unless clicking an actual link inside the page
+    shell.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      if (flippedCount === 0) {
+        goSpread(1);
+        return;
+      }
+      const rect = shell.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      if (relX < rect.width / 2) {
+        goSpread(flippedCount - 1);
+      } else if (flippedCount < SPREADS.length) {
+        goSpread(flippedCount + 1);
+      }
+    });
+
+    // Mobile Single-Page Swipeable Reader
+    let mobileIdx = 0;
+    const mCard = document.getElementById("mCard");
+    const mPrevBtn = document.getElementById("mPrevBtn");
+    const mNextBtn = document.getElementById("mNextBtn");
+
+    function renderMobile() {
+      const s = SPREADS[mobileIdx];
+      mCard.innerHTML = `
+        <div class="m-top ${s.theme}">${renderChapterFace(s)}</div>
+        <div class="m-bottom">${renderDetailFace(s)}</div>
+      `;
+      mPrevBtn.disabled = mobileIdx <= 0;
+      mNextBtn.disabled = mobileIdx >= SPREADS.length - 1;
+      if (window.innerWidth <= 760) {
+        stageHint.innerHTML = `Chapter <strong>${mobileIdx + 1}</strong> of ${SPREADS.length} &middot; swipe or tap buttons to turn pages.`;
+      }
+      renderDots();
+    }
+
+    function goMobile(idx) {
+      const next = Math.max(0, Math.min(SPREADS.length - 1, idx));
+      if (next === mobileIdx) return;
+      mCard.classList.add("turning");
+      setTimeout(() => {
+        mobileIdx = next;
+        renderMobile();
+        mCard.classList.remove("turning");
+      }, 150);
+    }
+
+    mPrevBtn.addEventListener("click", () => goMobile(mobileIdx - 1));
+    mNextBtn.addEventListener("click", () => goMobile(mobileIdx + 1));
+
+    // Touch swipe on both desktop tablet & mobile card
+    let sx = 0, sy = 0;
+    document.querySelector(".stage").addEventListener("touchstart", (e) => {
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    document.querySelector(".stage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (window.innerWidth <= 760) {
+          goMobile(mobileIdx + (dx < 0 ? 1 : -1));
+        } else {
+          goSpread(flippedCount + (dx < 0 ? 1 : -1));
+        }
+      }
+    }, { passive: true });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (window.innerWidth <= 760) {
+        if (e.key === "ArrowRight") goMobile(mobileIdx + 1);
+        if (e.key === "ArrowLeft") goMobile(mobileIdx - 1);
+        return;
+      }
+      if (e.key === "ArrowRight") goSpread(flippedCount + 1);
+      if (e.key === "ArrowLeft") goSpread(flippedCount - 1);
+      if ((e.key === "Enter" || e.key === " ") && flippedCount === 0) {
+        e.preventDefault();
+        goSpread(1);
+      }
+      if (e.key === "Escape" && flippedCount > 0) goSpread(0);
+    });
+
+    // Support URL hash/query ?open=1&ch=2 for deep linking
+    const params = new URLSearchParams(window.location.search);
+    const ch = parseInt(params.get("ch") || "0", 10);
+    if (ch >= 1 && ch <= SPREADS.length) {
+      mobileIdx = ch - 1;
+      goSpread(ch);
+    } else if (params.get("open") === "1") {
+      goSpread(1);
+    } else {
+      updateZIndices();
+      renderDots();
+    }
+    renderMobile();
+    window.addEventListener("resize", renderDots);
+  </script>
+</body>
+</html>
